@@ -1,0 +1,1253 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\leandecl}[2]{\texttt{#1} (\texttt{L#2})}
+
+\title[Sum and Spectrum of Projective Dimensions of Simple Modules]{Sum and Spectrum of Projective Dimensions\\of Simple Modules}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 16E10, 16G20; Secondary 16P20, 18G20}
+\keywords{Global dimension, simple module, projective dimension, left Artinian ring, finite-dimensional algebra, quadratic-monomial algebra, bound-quiver algebra, Fibonacci numbers, Cartan determinant, opposite algebra}
+
+\begin{document}
+
+\begin{abstract}
+For integers $n \ge 1$ and $t \ge 2$ and a field $k$, let $X_{n, t}(k)$ denote the class of finite-dimensional associative unital $k$-algebras $A$ of left global dimension $n$ having $t$ isomorphism classes of simple left $A$-modules $S_1, \dots, S_t$, and let $\phi(A) = \sum_{i = 1}^t \mathrm{pd}_A(S_i)$. Resolving both extremal questions posed by Mare on MathOverflow, we prove that $\max_{A \in X_{n, t}(k)} \phi(A) = n t - 1$ and $\min_{A \in X_{n, t}(k)} \phi(A) = 2 n - 1$ over every field $k$ and classify the full ordered-tuple spectrum. For every left Artinian ring of left global dimension $n \ge 1$ with simple projective dimensions $p_1, \dots, p_t$, we show that $t \ge 2$, each $p_i \le n$, and both $n$ and $n - 1$ occur among the $p_i$, yielding $2 n - 1 \le \phi(A) \le n t - 1$, $(n + 1)^t - 2 n^t + (n - 1)^t$ admissible ordered tuples, and $\binom{n + t - 2}{t - 2}$ admissible multisets. Conversely, every admissible tuple is realized by a connected split-basic quadratic-monomial $k$-algebra of unit Cartan determinant with $\mathrm{gldim}(A) = \mathrm{gldim}(A^{\mathrm{op}}) = n$ and explicit Fibonacci dimension ($F_0 = 0$, $F_1 = 1$, $F_{m + 2} = F_{m + 1} + F_m$), filling the entire integer interval $[2 n - 1, n t - 1]$. We attain $(\phi(A), \phi(A^{\mathrm{op}})) = (n t - 1, 2 n - 1)$ in dimension $F_{n + 3} + 2(t - 2)$ and $(n t - 1, n t - 1)$ in dimension $t(t + 1)/2$ for $n = 1$ and $F_{n + 3} + 4(t - 2)$ for $n \ge 2$. For arbitrary connected finite-dimensional $k$-algebras (without basicness or splitness) with $t$ simples and $\mathrm{gldim}(A) = \mathrm{gldim}(A^{\mathrm{op}}) = n \ge 1$, we establish the sharp three-regime bound $\phi(A) + \phi(A^{\mathrm{op}}) \ge \mu(n, t)$ with $\mu(1, t) = t$, $\mu(2, t) = \max(6, t + 3)$, and $\mu(n, t) = 4 n + t - 4$ for $n \ge 3$, realizing every boundary pair and characterizing connected attainment of $(2 n - 1, 2 n - 1)$ by $t = 2$ or $(n, t) = (2, 3)$. Finally, every finite-dimensional two-vertex quadratic-monomial $k$-algebra of global dimension $n \ge 1$ has dimension at least $F_{n + 3}$, with equality uniquely for the Fibonacci quiver.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+\subsection{The problem and historical context}
+
+Let $A$ be a finite-dimensional associative unital algebra over a field $k$ of finite left global dimension $n \ge 1$, and let $S_1, \dots, S_t$ be a complete irredundant set of representatives of the isomorphism classes of simple left $A$-modules. By Auslander's global dimension theorem \cite{Aus55} and the classical homological theory of semiprimary rings \cite{Eil56}, the left global dimension $\mathrm{gldim}(A) = \sup_M \mathrm{pd}_A(M)$ equals $\max_{1 \le i \le t} \mathrm{pd}_A(S_i)$, where $\mathrm{pd}_A(M)$ denotes the projective dimension of a left $A$-module $M$ \cite{Wei94}. In particular, at least one simple module has projective dimension $n$, and if $n \ge 1$ then $A$ cannot be local with a single simple module of finite nonzero projective dimension, so necessarily $t \ge 2$. Set
+
+\begin{equation}\label{eq:1}
+\phi(A) = \sum_{i = 1}^t \mathrm{pd}_A(S_i).
+\end{equation}
+
+On MathOverflow (question 312427, October 9, 2018), Mare \cite{Mar18} introduced, for integers $n \ge 1$ and $t \ge 2$, the class $X_{n, t}$ of finite-dimensional algebras (such as connected bound-quiver algebras \cite{ASS06}) of global dimension $n$ with $t$ isomorphism classes of simple modules, together with the extremal invariants
+
+\[
+r_{n, t} = \max_{A \in X_{n, t}} \phi(A), \qquad s_{n, t} = \min_{A \in X_{n, t}} \phi(A),
+\]
+
+observed that $r_{n, t} \le n t - 1$, $r_{1, t} = t - 1$, $s_{1, t} = 1$, and $r_{2, t} = 2 t - 1$, and posed the problem of determining $r_{n, t}$ and $s_{n, t}$ for all $n \ge 1$ and $t \ge 2$, in particular deciding whether the identity $r_{n, t} = n t - 1$ holds for every $n \ge 1$ and $t \ge 2$. In a subsequent MathOverflow question (question 503895, November 15, 2025), Mare \cite{Mar25} isolated the strict upper inequality $\phi(A) < n t$, for which Jeremy Rickard supplied a short proof by applying dimension shifting to a simple submodule of an indecomposable projective module; the existence problem $r_{n, t} = n t - 1$ and the evaluation of $s_{n, t}$ remained open.
+
+The construction of finite-dimensional algebras with large finite global dimension and tightly controlled simple modules belongs to a rich line of work in representation theory. Green, Happel, and Zacharia \cite{GHZ85} analyzed minimal projective resolutions over Artin algebras defined by monomial (zero) relations, showing that syzygies of simple modules decompose into direct sums of cyclic ideals generated by paths. Kirkman and Kuzmanovich \cite{KK90} built finite-dimensional monomial algebras with arbitrarily large finite global dimensions from overlapping zero-relation chains. For algebras with just two simple modules ($t = 2$), Happel \cite{Hap91}, studied a family of basic finite-dimensional quadratic-monomial algebras of global dimension $n$ with two simple modules introduced by Green, having vector-space dimension equal to the Fibonacci number $F_{n + 3}$ and Cartan determinant $1$, relating their homological invariants to Fibonacci numbers and connecting to the Cartan determinant problem for Artinian rings of finite global dimension \cite{Ful92}. Throughout the paper, the Fibonacci sequence $(F_m)_{m \ge 0}$ is normalized by
+
+\begin{equation}\label{eq:2}
+F_0 = 0, \qquad F_1 = 1, \qquad F_{m + 2} = F_{m + 1} + F_m \quad (m \ge 0),
+\end{equation}
+
+so that $F_2 = 1$, $F_3 = 2$, $F_4 = 3$, $F_5 = 5$, $F_6 = 8$, $F_7 = 13$, $F_8 = 21$, and $F_9 = 34$. Foundational facts on left Artinian and semiprimary rings, Jacobson radicals, Nakayama's lemma, Fitting's lemma, and projective covers follow \cite{AF92} and \cite{Lam01}.
+
+In this paper we give a complete solution of both questions of \cite{Mar18} over every ground field $k$ (without assuming algebraic closure or any restriction on characteristic) and in fact classify the entire one-sided simple projective-dimension spectrum, the opposite-algebra extremal behavior, the sharp three-regime two-sided minimum of $\phi(A) + \phi(A^{\mathrm{op}})$ over arbitrary connected finite-dimensional $k$-algebras (without assuming basicness or splitness), and the sharp minimum dimension with quiver rigidity for two-vertex quadratic-monomial algebras.
+
+\subsection{Notation and definitions}
+
+All rings are associative and unital, and all modules are unital left modules unless explicitly specified otherwise; right $A$-modules are identified with left modules over the opposite ring $A^{\mathrm{op}}$. For a ring $A$, the left global dimension is defined as an element of $\{-\infty\} \cup \mathbb{N} \cup \{+\infty\}$ by
+
+\[
+\mathrm{gldim}(A) = \sup_{M \in A\text{-}\mathrm{Mod}} \mathrm{pd}_A(M),
+\]
+
+with $\mathrm{pd}_A(0) = -\infty$ and $\mathrm{pd}_A(M) = \inf\{d \in \mathbb{N} : \mathrm{Ext}_A^{d + 1}(M, N) = 0 \text{ for all } N\}$ for $M \ne 0$. Note that when $\mathrm{gldim}(A) = n \in \mathbb{N}$ with $n \ge 1$, the ring $A$ is automatically nontrivial (the zero ring has $\mathrm{gldim}(A) = -\infty$).
+
+A family $S = (S_i)_{i \in \mathrm{Fin}(t)}$ of left $A$-modules (where $\mathrm{Fin}(t) = \{0, 1, \dots, t - 1\}$) is called a \emph{complete irredundant simple family} if every $S_i$ is simple, $S_i \not\cong S_j$ whenever $i \ne j$, and every simple left $A$-module is isomorphic to $S_i$ for some $i \in \mathrm{Fin}(t)$. A tuple $p : \mathrm{Fin}(t) \to \mathbb{N}$ is the \emph{simple projective-dimension tuple} of $S$ if $\mathrm{pd}_A(S_i) = p(i)$ for every $i \in \mathrm{Fin}(t)$.
+
+A ring $A$ is \emph{connected} if $A$ is nontrivial ($0 \ne 1$) and its only central idempotents ($e \in A$ with $e^2 = e$ and $e x = x e$ for all $x \in A$) are $0$ and $1$. A $k$-algebra $A$ over a field $k$ is \emph{split-basic with $t$ simple modules} if there exist a two-sided ideal $I \subseteq A$, an integer $m \ge 0$ with $I^m = 0$, and a surjective $k$-algebra homomorphism $\pi : A \to k^t$ with $\ker(\pi) = I$ (so $I$ coincides with the Jacobson radical $J(A)$ and $A / J(A) \cong k^t$ as $k$-algebras). For a finite-dimensional bound-quiver algebra $A = kQ/I$ with vertex idempotents $\{e_v\}_{v \in V}$ and admissible-path basis $\mathrm{Adm}(Q)$ (defined precisely in Section 3), the \emph{Cartan matrix} $C_Q \in M_V(\mathbb{Z})$ has entries
+
+\begin{equation}\label{eq:3}
+(C_Q)_{u, v} = |\{q \in \mathrm{Adm}(Q) : \mathrm{start}(q) = v,\ \mathrm{target}(q) = u\}| = \dim_k(e_u A e_v).
+\end{equation}
+
+For $n \in \mathbb{N}$ and $t \in \mathbb{N}$, a tuple $p : \mathrm{Fin}(t) \to \mathbb{N}$ is called \emph{$n$-admissible} if
+
+\begin{equation}\label{eq:4}
+(\forall i \in \mathrm{Fin}(t),\ p(i) \le n) \quad \text{and} \quad (\exists i_1,\ p(i_1) = n) \quad \text{and} \quad (\exists i_0,\ p(i_0) = n - 1).
+\end{equation}
+
+Analogously, a finite multiset $M$ of natural numbers is \emph{$(n, t)$-admissible} if $|M| = t$, every $x \in M$ satisfies $x \le n$, and both $n \in M$ and $n - 1 \in M$. For a field $k$ and integers $n, t \ge 0$, let $\mathcal{S}_k(n, t) \subseteq \mathbb{N}$ denote the set of all sums $\sum_{i \in \mathrm{Fin}(t)} p(i)$ realized by finite-dimensional $k$-algebras $A$ with $\mathrm{gldim}(A) = n$ and a complete irredundant simple family of size $t$, and let $\mathcal{S}_k^{\mathrm{cb}}(n, t) \subseteq \mathcal{S}_k(n, t)$ denote the subset realized by connected split-basic finite-dimensional $k$-algebras $A$ satisfying both $\mathrm{gldim}(A) = n$ and $\mathrm{gldim}(A^{\mathrm{op}}) = n$.
+
+\subsection{Statement of the main theorems}
+
+Our first theorem establishes the universal necessary condition in full left-Artinian generality (without any base field, connectedness, or basicness hypothesis), together with the resulting sharp inequalities, characterization of both equality cases, and exact enumerations.
+
+\begin{maintheorem}[Left-Artinian No-Top-Gap Theorem, Sharp Sum Bounds, and Enumerations]
+Let $A$ be a left Artinian ring of left global dimension $\mathrm{gldim}(A) = n \ge 1$, and let $S = (S_i)_{i \in \mathrm{Fin}(t)}$ be a complete irredundant simple family of left $A$-modules.
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item (Auslander identity and No-Top-Gap.) There exists a unique tuple $p : \mathrm{Fin}(t) \to \mathbb{N}$ with $\mathrm{pd}_A(S_i) = p(i)$ for all $i$; it satisfies $\mathrm{gldim}(A) = \max_{i \in \mathrm{Fin}(t)} p(i)$, the cardinality satisfies $t \ge 2$, and $p$ is $n$-admissible in the sense of \eqref{eq:4}: every $p(i) \le n$, some $i_1$ has $p(i_1) = n$, and some $i_0$ has $p(i_0) = n - 1$.
+\item (Sharp two-sided bounds and boundary rigidity.) Every $n$-admissible tuple $p : \mathrm{Fin}(t) \to \mathbb{N}$ with $n \ge 1$ satisfies
+\begin{equation}\label{eq:5}
+2 n - 1 \le \sum_{i \in \mathrm{Fin}(t)} p(i) \le n t - 1.
+\end{equation}
+
+Equality on the right holds if and only if there exists $j \in \mathrm{Fin}(t)$ with $p(j) = n - 1$ and $p(i) = n$ for all $i \ne j$. Equality on the left holds if and only if there exist $i_1 \ne i_0$ in $\mathrm{Fin}(t)$ with $p(i_1) = n$, $p(i_0) = n - 1$, and $p(i) = 0$ for all $i \notin \{i_1, i_0\}$.
+
+\item (Exact enumerations.) For every $n \ge 1$ and $t \ge 0$, the number of $n$-admissible ordered tuples $p : \mathrm{Fin}(t) \to \mathbb{N}$ is $(n + 1)^t + (n - 1)^t - 2 n^t$. For every $n \ge 1$ and $t \ge 2$, the number of $(n, t)$-admissible multisets is $\binom{n + t - 2}{t - 2}$.
+\end{enumerate}
+
+\end{maintheorem}
+
+Our second theorem proves that the necessary condition of Theorem A is completely sufficient over every field $k$, even within the tightly structured class of connected split-basic quadratic-monomial $k$-algebras of unit Cartan determinant and symmetric global dimension $\mathrm{gldim}(A) = \mathrm{gldim}(A^{\mathrm{op}}) = n$.
+
+\begin{maintheorem}[Complete Simple Projective-Dimension Tuple and Sum Spectra]
+Let $k$ be any field and let $n \ge 1$ and $t \in \mathbb{N}$.
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item (Three-way ordered-tuple classification.) For every tuple $p : \mathrm{Fin}(t) \to \mathbb{N}$, the following four conditions are equivalent:
+\begin{itemize}[leftmargin=1.8em]
+\item (a) $p$ is $n$-admissible;
+\item (b) there exists a finite connected quadratic-monomial quiver $Q$ on $\mathrm{Fin}(t)$ whose bound-quiver algebra $A = kQ/I$ is finite-dimensional, connected, and split-basic with $t$ simple modules, satisfies $\det(C_Q) = 1$ and $\mathrm{gldim}(A) = \mathrm{gldim}(A^{\mathrm{op}}) = n$, and admits a complete irredundant simple family $S$ with $\mathrm{pd}_A(S_i) = p(i)$ for all $i \in \mathrm{Fin}(t)$;
+\item (c) there exists a finite-dimensional $k$-algebra $A$ with $\mathrm{gldim}(A) = n$ and a complete irredundant simple family $S$ with $\mathrm{pd}_A(S_i) = p(i)$ for all $i \in \mathrm{Fin}(t)$;
+\item (d) there exists a left Artinian ring $A$ with $\mathrm{gldim}(A) = n$ and a complete irredundant simple family $S$ with $\mathrm{pd}_A(S_i) = p(i)$ for all $i \in \mathrm{Fin}(t)$.
+\end{itemize}
+\item (Explicit Fibonacci dimension of the realizing algebra.) Given any $n$-admissible tuple $p : \mathrm{Fin}(t) \to \mathbb{N}$ with chosen witnesses $p(i_1) = n$ and $p(i_0) = n - 1$ (so $i_1 \ne i_0$), set $V_+ = \{v \in \mathrm{Fin}(t) \setminus \{i_1, i_0\} : p(v) \ge 1\}$ and $V_0 = \{v \in \mathrm{Fin}(t) \setminus \{i_1, i_0\} : p(v) = 0\}$. The explicit quadratic-monomial algebra $\Lambda_k(n, p, i_1, i_0)$ satisfying (b) has vector-space dimension
+\begin{equation}\label{eq:6}
+\begin{aligned}
+\dim_k \Lambda_k(n, p, i_1, i_0) &= F_{n + 3} + \sum_{v \in V_+} (1 + F_{n + 2 - p(v)}) \\
+&\quad + |V_0| \Bigl(1 + F_{n + 1} + \sum_{v \in V_+} F_{n - p(v)}\Bigr).
+\end{aligned}
+\end{equation}
+
+\item (Full sum interval and exact extrema.) For all integers $n \ge 1$ and $t \ge 2$,
+\begin{equation}\label{eq:7}
+\mathcal{S}_k^{\mathrm{cb}}(n, t) = \mathcal{S}_k(n, t) = \{s \in \mathbb{N} : 2 n - 1 \le s \le n t - 1\},
+\end{equation}
+
+and therefore
+
+\begin{equation}\label{eq:8}
+\begin{aligned}
+r_{n, t} &= \max \mathcal{S}_k(n, t) = \max \mathcal{S}_k^{\mathrm{cb}}(n, t) = n t - 1, \\
+s_{n, t} &= \min \mathcal{S}_k(n, t) = \min \mathcal{S}_k^{\mathrm{cb}}(n, t) = 2 n - 1.
+\end{aligned}
+\end{equation}
+
+\end{enumerate}
+
+\end{maintheorem}
+
+In particular, specializing \eqref{eq:8} to $k = \mathbb{Q}$ (in any ambient type universe) answers the question of Mare \cite{Mar18} affirmatively for every $n \ge 1$ and $t \ge 2$, while simultaneously determining $s_{n, t} = 2 n - 1$ and showing that the gap-free interval $[2 n - 1, n t - 1]$ is independent of the ground field $k$ and unchanged upon imposing connectedness, split-basicness, quadratic-monomial relations, symmetric global dimension, and unit Cartan determinant.
+
+Passing to opposite algebras exposes a sharp two-sided structure. While left global dimension and right global dimension coincide for every algebra in Theorem B(b), the left and right simple sums $\phi(A)$ and $\phi(A^{\mathrm{op}})$ can either sit at opposite ends of $[2 n - 1, n t - 1]$ or simultaneously hit the top endpoint $n t - 1$, in both cases with linear overhead in $t - 2$ above $F_{n + 3}$ (for $n \ge 2$).
+
+\begin{maintheorem}[Opposite-Algebra Extremal Duality and Simultaneous Bi-Maximal Realization]
+Let $k$ be any field and let $n \ge 1$ and $t \ge 2$.
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item (Opposite extremal duality.) Specializing $\Lambda_k(n, p, i_1, i_0)$ to $p^{\max}_{n, t}(0) = n - 1$ and $p^{\max}_{n, t}(i) = n$ for $i \ge 1$ (with $i_1 = 1$, $i_0 = 0$) produces a connected split-basic quadratic-monomial $k$-algebra $A$ with
+\[
+\begin{aligned}
+\dim_k(A) &= F_{n + 3} + 2(t - 2), & \det(C_A) &= 1, \\
+\mathrm{gldim}(A) &= \mathrm{gldim}(A^{\mathrm{op}}) = n, & (\phi(A), \phi(A^{\mathrm{op}})) &= (n t - 1, 2 n - 1).
+\end{aligned}
+\]
+
+Its opposite algebra $A^{\mathrm{op}}$ satisfies the same structural invariants with $(\phi(A^{\mathrm{op}}), \phi(A)) = (2 n - 1, n t - 1)$.
+
+\item (Simultaneous two-sided maximum.) Define
+\begin{equation}\label{eq:9}
+b(n, t) = \begin{cases} t(t + 1)/2, & \text{if } n = 1, \\ F_{n + 3} + 4(t - 2), & \text{if } n \ge 2. \end{cases}
+\end{equation}
+
+There exists a connected split-basic quadratic-monomial $k$-algebra $B$ with $\dim_k(B) = b(n, t)$, $\det(C_B) = 1$, $\mathrm{gldim}(B) = \mathrm{gldim}(B^{\mathrm{op}}) = n$, and $(\phi(B), \phi(B^{\mathrm{op}})) = (n t - 1, n t - 1)$.
+
+\end{enumerate}
+
+\end{maintheorem}
+
+In sharp contrast to Theorem~C(2), the simultaneous two-sided minimum $(2 n - 1, 2 n - 1)$ is almost always obstructed by connectedness. Define the three-regime function
+
+\begin{equation}\label{eq:10}
+\mu(n, t) = \begin{cases} t, & \text{if } n = 1, \\ \max(6, t + 3), & \text{if } n = 2, \\ 4 n + t - 4, & \text{if } n \ge 3. \end{cases}
+\end{equation}
+
+For a field $k$ and integers $n, t$, let $\mathcal{S}_k^{(2)}(n, t) \subseteq \mathbb{N}$ denote the set of all two-sided sums $\phi(A) + \phi(A^{\mathrm{op}})$ over all connected finite-dimensional $k$-algebras $A$ (not assumed basic or split) satisfying $\mathrm{gldim}(A) = \mathrm{gldim}(A^{\mathrm{op}}) = n$ and having $t$ isomorphism classes of simple left $A$-modules (and $t$ of simple right $A$-modules).
+
+\begin{maintheorem}[Sharp Three-Regime Connected Two-Sided Law and Connectedness Dichotomy]
+Let $k$ be any field and let $n \ge 1$.
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item (Universal lower bound.) For every connected finite-dimensional $k$-algebra $A$ (without assuming basicness or splitness) with $\mathrm{gldim}(A) = \mathrm{gldim}(A^{\mathrm{op}}) = n$, a complete irredundant family of $t$ simple left $A$-modules, and a complete irredundant family of $t'$ simple right $A$-modules, one has $t = t'$, $t \ge 2$, and
+\begin{equation}\label{eq:11}
+\phi(A) + \phi(A^{\mathrm{op}}) \ge \mu(n, t).
+\end{equation}
+
+\item (Complete lower-boundary realization.) For every $t \ge 2$ and every pair $(s_L, s_R) \in \mathbb{N}^2$ satisfying $2 n - 1 \le s_L \le n t - 1$, $2 n - 1 \le s_R \le n t - 1$, and $s_L + s_R = \mu(n, t)$, there exists a connected split-basic quadratic-monomial finite-dimensional $k$-algebra $A = kQ/I$ with $\det(C_Q) = 1$, $\mathrm{gldim}(A) = \mathrm{gldim}(A^{\mathrm{op}}) = n$, $\phi(A) = s_L$, and $\phi(A^{\mathrm{op}}) = s_R$.
+\item (Exact two-sided extrema.) For all $n \ge 1$ and $t \ge 2$, $\min \mathcal{S}_k^{(2)}(n, t) = \mu(n, t)$ and $\max \mathcal{S}_k^{(2)}(n, t) = 2(n t - 1)$.
+\item (Simultaneous double-minimum dichotomy.) For all $n \ge 1$ and $t \ge 2$, there exists a connected finite-dimensional $k$-algebra $A$ with $t$ simple modules, $\mathrm{gldim}(A) = \mathrm{gldim}(A^{\mathrm{op}}) = n$, and $(\phi(A), \phi(A^{\mathrm{op}})) = (2 n - 1, 2 n - 1)$ if and only if $t = 2$ or $(n, t) = (2, 3)$. By contrast, for every $n \ge 1$ and $t \ge 2$ there exists a split-basic quadratic-monomial $k$-algebra $A = kQ/I$ on $\mathrm{Fin}(t)$ (disconnected whenever $t \ge 3$) of dimension $F_{n + 3} + (t - 2)$ with $\det(C_Q) = 1$, $\mathrm{gldim}(A) = \mathrm{gldim}(A^{\mathrm{op}}) = n$, and $(\phi(A), \phi(A^{\mathrm{op}})) = (2 n - 1, 2 n - 1)$.
+\end{enumerate}
+
+\end{maintheorem}
+
+Finally, we analyze the two-vertex Fibonacci core underlying Theorems B, C, and D and prove both its sharp dimension minimality and complete quiver-with-relations uniqueness over every field $k$ among finite-dimensional two-vertex quadratic-monomial algebras.
+
+\begin{maintheorem}[Fibonacci Core Properties, Minimum Dimension, and Quiver Rigidity]
+Let $k$ be any field and let $n \ge 1$.
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item (Properties of the Fibonacci algebra.) The two-vertex Fibonacci quadratic-monomial quiver $\mathcal{F}_n$ on $\mathrm{Fin}(2)$ with arrow set $\mathrm{Fin}(n)$ generates a connected split-basic finite-dimensional $k$-algebra $\Phi_{k, n} = k\mathcal{F}_n / I$ with $\dim_k(\Phi_{k, n}) = F_{n + 3}$, $\det(C_{\mathcal{F}_n}) = 1$, $\mathrm{gldim}(\Phi_{k, n}) = \mathrm{gldim}(\Phi_{k, n}^{\mathrm{op}}) = n$, left simple projective dimensions $(p(0), p(1)) = (n - 1, n)$, and $\phi(\Phi_{k, n}) = \phi(\Phi_{k, n}^{\mathrm{op}}) = 2 n - 1$.
+\item (Sharp minimum dimension and rigidity.) For every quadratic-monomial quiver $Q$ on $\mathrm{Fin}(2)$ with finite arrow set $E$ and finite admissible-path set $\mathrm{Adm}(Q)$ such that $\mathrm{gldim}(kQ/I) = n$, one has
+\begin{equation}\label{eq:12}
+\dim_k(kQ/I) \ge F_{n + 3},
+\end{equation}
+
+with equality $\dim_k(kQ/I) = F_{n + 3}$ if and only if $Q$ is isomorphic to $\mathcal{F}_n$ as a quadratic-monomial quiver.
+
+\end{enumerate}
+
+\end{maintheorem}
+
+Notice that at $(n, t) = (2, 3)$, the two-sided minimum is $\mu(2, 3) = 6 = 2(2 \cdot 2 - 1)$: a single isolated coincidence allows a $6$-dimensional connected quadratic-monomial algebra (constructed explicitly in Sections 7.2 and 8) to achieve $(\phi(A), \phi(A^{\mathrm{op}})) = (3, 3)$, whereas for $n = 1$ with $t \ge 3$ one has $\mu(1, t) = t > 2 = 2(2 n - 1)$, for $n = 2$ with $t \ge 4$ one has $\mu(2, t) = t + 3 > 6$, and for every $n \ge 3$ with $t \ge 3$ one has $\mu(n, t) = 4 n + t - 4 = 2(2 n - 1) + (t - 2) > 2(2 n - 1)$ because an integer divisibility obstruction in the Grothendieck group forces at least two simple indices outside $Z_L \cup Z_R$.
+
+\subsection{Organization and formal correspondence}
+
+Section 2 proves Theorem A. Section 3 constructs the general quadratic-monomial bound-quiver algebra $kQ/I$, proves its split-basicness, connectedness, opposite-algebra duality, and simple-module classification, and establishes the master recursive projective-dimension theorem. Section 4 analyzes the Fibonacci quiver $\mathcal{F}_n$ and proves Theorem E. Section 5 constructs the spectrum quivers $\mathcal{Q}(n, p, i_1, i_0)$ and proves Theorem B. Section 6 constructs the extremal and bi-maximal bridge quivers and proves Theorem C. Section 7 develops $k$-linear duality, indecomposable projective covers, normalized Hom-multiplicities, and central-idempotent splitting over arbitrary finite-dimensional $k$-algebras, proving Theorem D. Section 8 tabulates low-complexity invariants and presents explicit bound-quiver examples across all regimes.
+
+Every definition and theorem in this paper is formalized in \texttt{Mathoverflow312427.lean}, with exact declaration lines as follows:
+
+{\raggedright
+\begin{itemize}[leftmargin=1.8em]
+\item core homological and admissibility definitions (\leandecl{globalDimension}{92}, \leandecl{IsCompleteSimpleFamily}{98}, \leandecl{IsConnectedRing}{111}, \leandecl{IsSplitBasicAlgebra}{116}, \leandecl{IsAdmissiblePDTuple}{123}, \leandecl{realizedPDSums}{128}, \leandecl{realizedConnectedBasicPDSums}{137});
+\item Theorem~A(1) (\leandecl{artinian\_\allowbreak{}globalDimension\_\allowbreak{}eq\_\allowbreak{}sup}{338}, \leandecl{artinian\_\allowbreak{}no\_\allowbreak{}top\_\allowbreak{}gap}{476});
+\item Theorem~A(2) (\leandecl{admissible\_\allowbreak{}sum\_\allowbreak{}bounds\_\allowbreak{}and\_\allowbreak{}cases}{626}, \leandecl{artinian\_\allowbreak{}simple\_\allowbreak{}pd\_\allowbreak{}sum\_\allowbreak{}bounds}{699});
+\item Theorem~A(3) (\leandecl{card\_\allowbreak{}admissible\_\allowbreak{}ordered\_\allowbreak{}tuples}{775}, \leandecl{IsAdmissiblePDMultiset}{859}, \leandecl{card\_\allowbreak{}admissible\_\allowbreak{}multisets}{866});
+\item Section~3 bound-quiver algebra package (\leandecl{QuadMonomialQuiver}{922}, \leandecl{QuadMonomialQuiver.\allowbreak{}Iso}{934}, \leandecl{QuadMonomialQuiver.\allowbreak{}opp}{948}, \leandecl{QuadMonomialQuiver.\allowbreak{}IsAdm}{957}, \leandecl{QuadMonomialQuiver.\allowbreak{}AdmPath}{970}, \leandecl{QuadMonomialQuiver.\allowbreak{}Alg}{996}, \leandecl{QuadMonomialQuiver.\allowbreak{}cartanMatrix}{1002}, \leandecl{QuadMonomialQuiver.\allowbreak{}isAdm\_\allowbreak{}append}{1019}, \leandecl{QuadMonomialQuiver.\allowbreak{}finite\_\allowbreak{}admPath\_\allowbreak{}of\_\allowbreak{}bound}{1185}, \leandecl{QuadMonomialQuiver.\allowbreak{}algMulLin\_\allowbreak{}assoc}{1296}, \leandecl{QuadMonomialQuiver.\allowbreak{}algMulLin\_\allowbreak{}one\_\allowbreak{}left}{1329}, \leandecl{QuadMonomialQuiver.\allowbreak{}algMulLin\_\allowbreak{}one\_\allowbreak{}right}{1342}, \leandecl{QuadMonomialQuiver.\allowbreak{}algMulLin\_\allowbreak{}smul\_\allowbreak{}left}{1369}, \leandecl{QuadMonomialQuiver.\allowbreak{}algMul\_\allowbreak{}smul\_\allowbreak{}one\_\allowbreak{}left}{1375}, \leandecl{QuadMonomialQuiver.\allowbreak{}algMul\_\allowbreak{}smul\_\allowbreak{}one\_\allowbreak{}right}{1381}, \leandecl{QuadMonomialQuiver.\allowbreak{}finrank\_\allowbreak{}alg}{1406}, \leandecl{QuadMonomialQuiver.\allowbreak{}isSplitBasicAlgebra\_\allowbreak{}alg}{1765}, \leandecl{QuadMonomialQuiver.\allowbreak{}isConnectedRing\_\allowbreak{}alg}{1775});
+\item Section~4 and Theorem~E (\leandecl{opp\_\allowbreak{}parity\_\allowbreak{}composable}{2861}, \leandecl{fibonacciQuiver}{2867}, \leandecl{fibonacciQuiver\_\allowbreak{}hasPathBound}{2902}, \leandecl{fibonacciQuiver\_\allowbreak{}cartan\_\allowbreak{}det}{3395}, \leandecl{fibonacciAlg\_\allowbreak{}properties}{3445}, \leandecl{fibonacci\_\allowbreak{}min\_\allowbreak{}finrank\_\allowbreak{}and\_\allowbreak{}rigidity}{3546});
+\item Section~5 and Theorem~B (\leandecl{spectrumQuiver}{3864}, \leandecl{spectrumAlgDim}{4038}, \leandecl{spectrumAlg\_\allowbreak{}realises}{4983}, \leandecl{simple\_\allowbreak{}pd\_\allowbreak{}tuple\_\allowbreak{}spectrum\_\allowbreak{}iff}{5198}, \leandecl{realized\_\allowbreak{}pd\_\allowbreak{}sums\_\allowbreak{}interval\_\allowbreak{}and\_\allowbreak{}extrema}{5268});
+\item Theorem~C(1) (\leandecl{extremalPDTuple}{5309}, \leandecl{extremal\_\allowbreak{}opposite\_\allowbreak{}duality}{5319});
+\item Theorem~C(2) (\leandecl{linearQuiver}{5472}, \leandecl{biMaximalQuiver}{5482}, \leandecl{biMaximalAlgDim}{5520}, \leandecl{simultaneous\_\allowbreak{}bimaximal\_\allowbreak{}realisation}{5528});
+\item Section~7 and Theorem~D (\leandecl{connectedTwoSidedMin}{6403}, \leandecl{connectedTwoSidedPDSums}{6412}, \leandecl{connected\_\allowbreak{}two\_\allowbreak{}sided\_\allowbreak{}sum\_\allowbreak{}ge}{7311}, \leandecl{connected\_\allowbreak{}two\_\allowbreak{}sided\_\allowbreak{}boundary\_\allowbreak{}realisation}{8337}, \leandecl{connected\_\allowbreak{}two\_\allowbreak{}sided\_\allowbreak{}sum\_\allowbreak{}extrema}{8936}, \leandecl{connected\_\allowbreak{}double\_\allowbreak{}minimum\_\allowbreak{}iff\_\allowbreak{}and\_\allowbreak{}disconnected}{8989}).
+\end{itemize}
+\par}
+
+\section{Left Artinian Rings, the No-Top-Gap Theorem, and Enumerations}
+
+In this section we prove Theorem A in full generality for left Artinian rings. We write $\mathrm{pd}_A(M) < d$ (for $d \in \mathbb{N}$) to mean that $\mathrm{Ext}_A^d(M, N) = 0$ for all left $A$-modules $N$; thus $\mathrm{pd}_A(M) < 0$ is equivalent to $M = 0$, while for $d = m + 1$ we have $\mathrm{pd}_A(M) < m + 1$ if and only if $\mathrm{pd}_A(M) \le m$ (covering both $M = 0$ and $\mathrm{pd}_A(M) \in \{0, \dots, m\}$). In particular, $\mathrm{gldim}(A) \le n$ for $n \in \mathbb{N}$ holds if and only if $\mathrm{pd}_A(M) < n + 1$ for every left $A$-module $M$.
+
+\subsection{Dimension shifting, Auslander's identity, and the No-Top-Gap theorem}
+
+We recall three standard homological closure properties \cite[Chapter~4]{Wei94}, each proved directly from the long exact sequence of $\mathrm{Ext}_A^*(-, N)$:
+
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{(Extension closure.)} In any short exact sequence $0 \to K \to M \to Q \to 0$ of left $A$-modules, if $\mathrm{pd}_A(K) < d$ and $\mathrm{pd}_A(Q) < d$, then $\mathrm{pd}_A(M) < d$.
+\item \emph{(Direct-sum closure.)} For any family $(F_\alpha)_{\alpha \in \Lambda}$ of left $A$-modules and any $d \in \mathbb{N}$, one has $\mathrm{pd}_A(\bigoplus_{\alpha \in \Lambda} F_\alpha) < d$ if and only if $\mathrm{pd}_A(F_\alpha) < d$ for every $\alpha \in \Lambda$. (For $d = 0$ this is immediate; for $d = m + 1$, choose for each $\alpha$ a surjection $\pi_\alpha : P_\alpha \to F_\alpha$ from a projective module $P_\alpha$, so that the direct-sum sequence $0 \to \bigoplus_\alpha \ker(\pi_\alpha) \to \bigoplus_\alpha P_\alpha \to \bigoplus_\alpha F_\alpha \to 0$ is exact with middle term projective, and apply induction on $m$. For the converse, each $F_\alpha$ is a retract of $\bigoplus_\beta F_\beta$.)
+\item \emph{(Syzygy dimension shifting.)} If $0 \to K \to P \to M \to 0$ is exact with $P$ projective and $m \in \mathbb{N}$, then $\mathrm{pd}_A(M) < m + 2$ if and only if $\mathrm{pd}_A(K) < m + 1$. Consequently, if $\mathrm{pd}_A(M) = d \ge 2$, then $\mathrm{pd}_A(K) = d - 1$; and if $\mathrm{pd}_A(M) = 1$, then $K$ is nonzero (otherwise $M \cong P$ would be projective, giving $\mathrm{pd}_A(M) \le 0$) and projective, so $\mathrm{pd}_A(K) = 0$.
+\end{itemize}
+
+\begin{lemma}[Auslander's global dimension identity for left Artinian rings]
+Let $A$ be a nontrivial left Artinian ring, and let $S = (S_i)_{i \in \mathrm{Fin}(t)}$ be a complete irredundant simple family of left $A$-modules. Suppose $d \in \mathbb{N}$ satisfies $\mathrm{pd}_A(S_i) < d$ for all $i \in \mathrm{Fin}(t)$. Then $\mathrm{pd}_A(M) < d$ for every left $A$-module $M$. In particular, if $\mathrm{pd}_A(S_i) = p(i) \in \mathbb{N}$ for all $i$, then
+
+\[
+\mathrm{gldim}(A) = \max_{i \in \mathrm{Fin}(t)} p(i).
+\]
+
+\end{lemma}
+
+\begin{proof}
+By the Hopkins--Levitzki theorem \cite[Theorem~4.15]{Lam01}, every left Artinian ring $A$ is semiprimary: its Jacobson radical $J = J(A)$ is nilpotent, say $J^r = 0$ for some $r \ge 1$, and the quotient $A / J$ is semisimple Artinian. Hence every left $A$-module $V$ annihilated by $J$ descends to a left $(A / J)$-module and is therefore semisimple, isomorphic to a direct sum $\bigoplus_{\alpha \in \Lambda} T_\alpha$ of simple left $A$-modules $T_\alpha$ \cite[Section~15]{AF92}. Since each $T_\alpha$ is isomorphic to some $S_{i(\alpha)}$, we have $\mathrm{pd}_A(T_\alpha) < d$ for all $\alpha$, so direct-sum closure yields $\mathrm{pd}_A(V) < d$.
+
+Now let $M$ be any left $A$-module and consider the finite radical filtration
+
+\[
+0 = J^r M \subseteq J^{r - 1} M \subseteq \dots \subseteq J M \subseteq J^0 M = M.
+\]
+
+Each successive quotient $J^m M / J^{m + 1} M$ is annihilated by $J$, so $\mathrm{pd}_A(J^m M / J^{m + 1} M) < d$. Downward induction on $m$ using extension closure along $0 \to J^{m + 1} M \to J^m M \to J^m M / J^{m + 1} M \to 0$ gives $\mathrm{pd}_A(M) < d$.
+
+Finally, suppose $\mathrm{pd}_A(S_i) = p(i) \in \mathbb{N}$ for each $i$. Because $A$ is nontrivial, $A$ has a maximal left ideal $\mathfrak{m}$, so $A / \mathfrak{m}$ is simple and isomorphic to some $S_i$; hence $t \ge 1$. Let $m_0 = \max_{i \in \mathrm{Fin}(t)} p(i) \in \mathbb{N}$. On one hand, $p(i) = \mathrm{pd}_A(S_i) \le \mathrm{gldim}(A)$ for every $i$, so $m_0 \le \mathrm{gldim}(A)$. On the other hand, $\mathrm{pd}_A(S_i) = p(i) < m_0 + 1$ for every $i$, so the first assertion yields $\mathrm{pd}_A(M) < m_0 + 1$ for every $M$, giving $\mathrm{gldim}(A) \le m_0$. Thus $\mathrm{gldim}(A) = m_0$.
+\end{proof}
+
+\begin{lemma}[Simple submodule of a nonzero projective module]
+Let $A$ be a left Artinian ring and $P$ a nonzero projective left $A$-module. Then $P$ contains a simple $A$-submodule.
+
+\end{lemma}
+
+\begin{proof}
+Since $P$ is projective, it embeds as a direct summand into a free left $A$-module $F = \bigoplus_{\alpha \in \Lambda} A$ via an injective $A$-linear map $\iota : P \hookrightarrow F$. For any nonzero $x \in P$, the support $\Gamma(x) = \{\alpha \in \Lambda : \iota(x)_\alpha \ne 0\}$ is a nonempty finite subset of $\Lambda$, and every $z \in A x$ satisfies $\Gamma(z) \subseteq \Gamma(x)$ (as $\iota(a x)_\alpha = a \iota(x)_\alpha$). We show by strong induction on $|\Gamma(x)|$ that $A x$ (and hence $P$) contains a simple $A$-submodule. Choose $\gamma \in \Gamma(x)$ and let $\pi_\gamma : A x \to A$ be the $A$-linear coordinate map $z \mapsto \iota(z)_\gamma$. Its image $I = \pi_\gamma(A x) = A \iota(x)_\gamma$ is a nonzero left ideal of the left Artinian ring $A$, so $I$ contains a minimal nonzero left ideal $L_0 \subseteq I$, which is a simple left $A$-module. Set $N = \pi_\gamma^{-1}(L_0) \subseteq A x$; because $L_0 \subseteq \pi_\gamma(A x)$, the restriction $\pi_\gamma|_N : N \to L_0$ is surjective. If $\ker(\pi_\gamma|_N) = 0$, then $\pi_\gamma|_N : N \overset{\sim}{\to} L_0$ is an isomorphism and $N$ is a simple submodule of $P$. Otherwise, pick $y \in \ker(\pi_\gamma|_N) \setminus \{0\} \subseteq A x$; then $\iota(y)_\gamma = 0$, so $\Gamma(y) \subseteq \Gamma(x) \setminus \{\gamma\}$ satisfies $|\Gamma(y)| < |\Gamma(x)|$, and the induction hypothesis produces a simple submodule of $A y \subseteq A x \subseteq P$.
+\end{proof}
+
+\begin{lemma}[Projective dimension drops on embedded submodules at the top]
+Let $A$ be a ring with $\mathrm{gldim}(A) = n \ge 1$, and let $0 \to K \to M \to Q \to 0$ be a short exact sequence of left $A$-modules with $K \ne 0$. If $\mathrm{pd}_A(M) < n$, then $\mathrm{pd}_A(K) \le n - 1$.
+
+\end{lemma}
+
+\begin{proof}
+Since $\mathrm{gldim}(A) = n$, we have $\mathrm{pd}_A(Q) \le n$, meaning $\mathrm{Ext}_A^{n + 1}(Q, N) = 0$ for every left $A$-module $N$. Since $\mathrm{pd}_A(M) < n$, we have $\mathrm{Ext}_A^n(M, N) = 0$ for every $N$. The segment
+
+\[
+\mathrm{Ext}_A^n(M, N) \longrightarrow \mathrm{Ext}_A^n(K, N) \longrightarrow \mathrm{Ext}_A^{n + 1}(Q, N)
+\]
+
+of the long exact sequence therefore forces $\mathrm{Ext}_A^n(K, N) = 0$ for all $N$, so $\mathrm{pd}_A(K) < n$, which for $K \ne 0$ gives $\mathrm{pd}_A(K) \in \{0, \dots, n - 1\}$.
+\end{proof}
+
+\begin{lemma}[Top-minus-one attainment on finite-length modules]
+Let $A$ be a left Artinian ring with $\mathrm{gldim}(A) = n \ge 1$, and let $S = (S_i)_{i \in \mathrm{Fin}(t)}$ be a complete irredundant simple family with simple projective-dimension tuple $p : \mathrm{Fin}(t) \to \mathbb{N}$. Let $K$ be a nonzero left $A$-module with $\mathrm{pd}_A(K) = n - 1$.
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item If $n = 1$ (so $K$ is nonzero projective), then there exists $i_0 \in \mathrm{Fin}(t)$ with $p(i_0) = 0$.
+\item If $n \ge 2$ and $K$ is finitely generated, then there exists $i_0 \in \mathrm{Fin}(t)$ with $p(i_0) = n - 1$.
+\end{enumerate}
+
+\end{lemma}
+
+\begin{proof}
+(1) When $n = 1$, $K$ is a nonzero projective left $A$-module. By Lemma 2.2, $K$ contains a simple submodule $T \subseteq K$. Applying Lemma 2.3 to $0 \to T \to K \to K / T \to 0$ (noting $\mathrm{pd}_A(K) = 0 < 1 = n$) yields $\mathrm{pd}_A(T) \le 0$, hence $\mathrm{pd}_A(T) = 0$ since $T \ne 0$. Picking $i_0$ with $T \cong S_{i_0}$ gives $p(i_0) = 0 = n - 1$.
+
+(2) Suppose $n \ge 2$ and $K$ is finitely generated. Over a left Artinian ring, every finitely generated left module is both Artinian and Noetherian, hence of finite composition length $\ell(K) \ge 1$ \cite[Theorem~4.15]{Lam01}. We argue by induction on $\ell(K)$. Take a simple submodule $T \subseteq K$, choose $i$ with $T \cong S_i$, and consider the short exact sequence $0 \to T \to K \to K / T \to 0$. Because $\mathrm{pd}_A(K) = n - 1 < n$, Lemma 2.3 yields $p(i) = \mathrm{pd}_A(T) \le n - 1$. If $p(i) = n - 1$, take $i_0 = i$. Otherwise $p(i) \le n - 2$, so $\mathrm{pd}_A(T) < n - 1$. Then we cannot have $\mathrm{pd}_A(K / T) < n - 1$, since extension closure would yield $\mathrm{pd}_A(K) < n - 1$, contradicting $\mathrm{pd}_A(K) = n - 1$. In particular $K / T \ne 0$ and $\mathrm{pd}_A(K / T) \ge n - 1$. On the other hand, for every left $A$-module $N$, the exact segment
+
+\[
+\mathrm{Ext}_A^{n - 1}(T, N) \longrightarrow \mathrm{Ext}_A^n(K / T, N) \longrightarrow \mathrm{Ext}_A^n(K, N)
+\]
+
+has both outer terms equal to $0$ (since $p(i) \le n - 2$ implies $\mathrm{Ext}_A^{n - 1}(T, N) = 0$, and $\mathrm{pd}_A(K) = n - 1$ implies $\mathrm{Ext}_A^n(K, N) = 0$). Hence $\mathrm{Ext}_A^n(K / T, N) = 0$ for all $N$, giving $\mathrm{pd}_A(K / T) \le n - 1$. Thus $\mathrm{pd}_A(K / T) = n - 1$ with $1 \le \ell(K / T) = \ell(K) - 1$, and the induction hypothesis produces $i_0 \in \mathrm{Fin}(t)$ with $p(i_0) = n - 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~A(1)]
+Since $\mathrm{gldim}(A) = n \ge 1$, the ring $A$ is nontrivial (the zero ring has $\mathrm{gldim}(A) = -\infty \ne n$). For every $i \in \mathrm{Fin}(t)$, the module $S_i$ is simple, hence nonzero, and satisfies $\mathrm{pd}_A(S_i) \le \mathrm{gldim}(A) = n$, so there is a unique $p(i) \in \{0, \dots, n\}$ with $\mathrm{pd}_A(S_i) = p(i)$. By Lemma 2.1, $\max_{i \in \mathrm{Fin}(t)} p(i) = n$, so there exists $i_1 \in \mathrm{Fin}(t)$ with $p(i_1) = n$.
+
+Because $S_{i_1}$ is simple, it is cyclic: choosing a nonzero element $x \in S_{i_1}$ defines a surjective $A$-linear map $\pi : A \to S_{i_1}$, $a \mapsto a x$, whose kernel $\mathfrak{m} = \ker(\pi)$ is a maximal left ideal of $A$. In the short exact sequence $0 \to \mathfrak{m} \to A \to S_{i_1} \to 0$, the middle term $A$ is free of rank $1$, hence projective, and $\mathrm{pd}_A(S_{i_1}) = n \ge 1$. Therefore $\mathfrak{m} \ne 0$ (otherwise $S_{i_1} \cong A$ would have $p(i_1) = 0 < 1$) and syzygy dimension shifting gives $\mathrm{pd}_A(\mathfrak{m}) = n - 1$. Moreover, since $A$ is left Artinian, $A$ is also left Noetherian by Hopkins--Levitzki, so the left ideal $\mathfrak{m}$ is finitely generated. Applying Lemma 2.4 to $K = \mathfrak{m}$ (case (1) when $n = 1$, case (2) when $n \ge 2$) yields $i_0 \in \mathrm{Fin}(t)$ with $p(i_0) = n - 1$. Thus $p$ is $n$-admissible. Finally, $p(i_1) = n \ne n - 1 = p(i_0)$ implies $i_1 \ne i_0$, so $t = |\mathrm{Fin}(t)| \ge 2$.
+\end{proof}
+
+\subsection{Boundary cases and exact enumerations}
+
+\begin{proof}[Proof of Theorem~A(2)]
+Let $n \ge 1$ and let $p : \mathrm{Fin}(t) \to \mathbb{N}$ be $n$-admissible. Choose $i_1, i_0 \in \mathrm{Fin}(t)$ with $p(i_1) = n$ and $p(i_0) = n - 1$; since $n \ge 1$, we have $i_1 \ne i_0$ (and $t \ge 2$). Decomposing $\mathrm{Fin}(t) = \{i_1, i_0\} \sqcup R$ with $R = \mathrm{Fin}(t) \setminus \{i_1, i_0\}$ (of size $t - 2$) gives
+
+\begin{equation}\label{eq:13}
+\sum_{i \in \mathrm{Fin}(t)} p(i) = p(i_1) + p(i_0) + \sum_{i \in R} p(i) = (2 n - 1) + \sum_{i \in R} p(i).
+\end{equation}
+
+Since $0 \le p(i) \le n$ for every $i \in R$, we obtain $0 \le \sum_{i \in R} p(i) \le n(t - 2)$, and inserting this into \eqref{eq:13} gives $2 n - 1 \le \sum_i p(i) \le (2 n - 1) + n(t - 2) = n t - 1$.
+
+For upper equality, \eqref{eq:13} equals $n t - 1$ if and only if $\sum_{i \in R} p(i) = n(t - 2)$; since $p(i) \le n$ for all $i \in R$, this holds if and only if $p(i) = n$ for all $i \in R$, which together with $p(i_1) = n$ and $p(i_0) = n - 1$ means $p(i) = n$ for all $i \ne i_0$. Conversely, if $p(j) = n - 1$ and $p(i) = n$ for all $i \ne j$, then $\sum_i p(i) = (n - 1) + n(t - 1) = n t - 1$.
+
+For lower equality, \eqref{eq:13} equals $2 n - 1$ if and only if $\sum_{i \in R} p(i) = 0$, that is, $p(i) = 0$ for all $i \notin \{i_1, i_0\}$. Conversely, if $i_1 \ne i_0$ satisfy $p(i_1) = n$, $p(i_0) = n - 1$, and $p(i) = 0$ for all $i \notin \{i_1, i_0\}$, then $\sum_i p(i) = 2 n - 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~A(3)]
+Fix $n \ge 1$. First, let $U = \{p : \mathrm{Fin}(t) \to \mathbb{N} \mid \forall i,\ p(i) \le n\}$, a finite set of cardinality $|U| = (n + 1)^t$. Define
+
+\[
+U_1 = \{p \in U : \forall i,\ p(i) \ne n\}, \qquad U_0 = \{p \in U : \forall i,\ p(i) \ne n - 1\}.
+\]
+
+Since $n \ge 1$, the values $n$ and $n - 1$ are distinct elements of $\{0, 1, \dots, n\}$. Removing $n$ leaves a set of cardinality $n$, removing $n - 1$ leaves a set of cardinality $n$, and removing both $n$ and $n - 1$ leaves a set of cardinality $n - 1$. Consequently $|U_1| = n^t$, $|U_0| = n^t$, and $|U_1 \cap U_0| = (n - 1)^t$, so $|U_1 \cup U_0| = |U_1| + |U_0| - |U_1 \cap U_0| = 2 n^t - (n - 1)^t$. The set $\mathcal{A}_{n, t}$ of $n$-admissible tuples is precisely $U \setminus (U_1 \cup U_0)$ with $U_1 \cup U_0 \subseteq U$, hence
+
+\[
+|\mathcal{A}_{n, t}| + 2 n^t = (n + 1)^t + (n - 1)^t, \qquad |\mathcal{A}_{n, t}| = (n + 1)^t + (n - 1)^t - 2 n^t.
+\]
+
+(Note that for $t \in \{0, 1\}$ this formula yields $1 + 1 - 2 = 0$ and $(n + 1) + (n - 1) - 2 n = 0$, consistent with $t \ge 2$ from Theorem~A(1).)
+
+Second, assume $t \ge 2$ and let $\mathcal{M}_{n, t}$ denote the set of $(n, t)$-admissible multisets of natural numbers, and $\mathrm{Sym}^{t - 2}(\mathrm{Fin}(n + 1))$ the set of unordered multisets of size $t - 2$ with elements in $\mathrm{Fin}(n + 1) = \{0, 1, \dots, n\}$. Define $\Psi : \mathrm{Sym}^{t - 2}(\mathrm{Fin}(n + 1)) \to \mathcal{M}_{n, t}$ by mapping a multiset $N$ (with natural-number values in $\{0, \dots, n\}$) to $\{n, n - 1\} + N$. Then $|\Psi(N)| = 2 + (t - 2) = t$, every member of $\Psi(N)$ is at most $n$, and both $n$ and $n - 1$ belong to $\Psi(N)$. Conversely, since $n \ne n - 1$, every $M \in \mathcal{M}_{n, t}$ removes one copy of $n$ and one copy of $n - 1$ to leave a unique multiset $M - \{n, n - 1\}$ of size $t - 2$ with entries in $\{0, \dots, n\}$, furnishing the two-sided inverse of $\Psi$. By the standard stars-and-bars count for multisets of size $k = t - 2$ from an alphabet of size $m = n + 1$,
+
+\[
+|\mathcal{M}_{n, t}| = |\mathrm{Sym}^{t - 2}(\mathrm{Fin}(n + 1))| = \binom{(n + 1) + (t - 2) - 1}{t - 2} = \binom{n + t - 2}{t - 2}. \qedhere
+\]
+\end{proof}
+
+\section{Quadratic-Monomial Bound-Quiver Algebras and Master Resolution Formula}
+
+To prove sufficiency in Theorem B together with all constructive and rigidity statements in Theorems C, D, and E, we develop a self-contained algebraic and homological package for finite-dimensional bound-quiver algebras presented by length-two monomial relations, refining the monomial resolution method of \cite{GHZ85} into an exact recursive formula with zero extraneous hypotheses on the ground field $k$.
+
+\subsection{Quadratic-monomial quivers, admissible paths, and the algebra \texorpdfstring{$kQ/I$}{kQ/I}}
+
+\begin{definition}
+A \emph{quadratic-monomial quiver} $Q = (V, E, s, t, R)$ consists of a vertex set $V$, an arrow set $E$, source and target maps $s, t : E \to V$, and a binary relation $R \subseteq E \times E$ of forbidden length-two products satisfying the composability condition: whenever $(a, b) \in R$, one has $s(a) = t(b)$. (We write $a b \in R$ as shorthand for $(a, b) \in R$, reading paths from right to left as compositions of arrows.)
+
+\begin{itemize}[leftmargin=1.8em]
+\item An \emph{isomorphism} $(\sigma, \tau) : Q \overset{\sim}{\to} Q'$ of quadratic-monomial quivers consists of bijections $\sigma : V \overset{\sim}{\to} V'$ and $\tau : E \overset{\sim}{\to} E'$ such that $s'(\tau(a)) = \sigma(s(a))$, $t'(\tau(a)) = \sigma(t(a))$, and $(\tau(a), \tau(b)) \in R' \iff (a, b) \in R$ for all $a, b \in E$.
+\item The \emph{opposite quiver} $Q^{\mathrm{op}} = (V, E, t, s, R^{\mathrm{op}})$ reverses sources and targets and sets $(a, b) \in R^{\mathrm{op}} \iff (b, a) \in R$ (if $(b, a) \in R$, then $s(b) = t(a)$, which reads $s^{\mathrm{op}}(a) = t^{\mathrm{op}}(b)$).
+\item The quiver $Q$ is \emph{weakly connected} if $V$ is nonempty and every pair of vertices $u, v \in V$ lies in the reflexive-transitive closure of the symmetric adjacency relation $x \sim y \iff \exists a \in E,\ (s(a) = x \wedge t(a) = y) \vee (s(a) = y \wedge t(a) = x)$.
+\end{itemize}
+
+An \emph{admissible path} $q = (v; [a_1, a_2, \dots, a_\ell])$ of length $\ell = |q| \ge 0$ in $Q$ consists of a starting vertex $\mathrm{start}(q) = v \in V$ and a list of arrows $[a_1, \dots, a_\ell]$ in $E$ defined inductively by:
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item for every $v \in V$, the trivial path $e_v = (v; [])$ of length $0$ is admissible, with $\mathrm{start}(e_v) = \mathrm{target}(e_v) = v$;
+\item for every $a \in E$, the single-arrow path $(s(a); [a])$ of length $1$ is admissible, with $\mathrm{start} = s(a)$ and $\mathrm{target} = t(a)$;
+\item if $(v; [a_2, \dots, a_\ell])$ is admissible with $\ell \ge 2$, $s(a_1) = t(a_2)$, and $(a_1, a_2) \notin R$, then $(v; [a_1, a_2, \dots, a_\ell])$ is admissible, with $\mathrm{start} = v = s(a_\ell)$ and $\mathrm{target} = t(a_1)$.
+\end{enumerate}
+
+\end{definition}
+
+Let $\mathrm{Adm}(Q)$ denote the set of all admissible paths of $Q$. We say that $Q$ has \emph{path bound} $B \in \mathbb{N}$ if $|q| \le B$ for all $q \in \mathrm{Adm}(Q)$. When $V$ and $E$ are finite and $Q$ has path bound $B$, the map $q \mapsto (\mathrm{start}(q), [a_1, \dots, a_\ell])$ embeds $\mathrm{Adm}(Q)$ into $V \times \bigsqcup_{\ell = 0}^B E^\ell$, so $\mathrm{Adm}(Q)$ is finite; conversely, if $\mathrm{Adm}(Q)$ is finite, then $B = \max_{q \in \mathrm{Adm}(Q)} |q|$ is a path bound for $Q$.
+
+Two admissible paths $q_1 = (v_1; l_1)$ and $q_2 = (v_2; l_2)$ are \emph{multiplicatively compatible} if $v_1 = \mathrm{target}(q_2)$ and the boundary pair (if both $l_1$ and $l_2$ are nonempty, with $a = \mathrm{last}(l_1)$ and $b = \mathrm{head}(l_2)$) satisfies $(a, b) \notin R$. In that case the concatenated path $q_1 \diamond q_2 = (v_2; l_1 \mathbin{\Vert} l_2)$ is admissible with $\mathrm{start}(q_1 \diamond q_2) = \mathrm{start}(q_2)$ and $\mathrm{target}(q_1 \diamond q_2) = \mathrm{target}(q_1)$. Conversely, any split $l = l_1 \mathbin{\Vert} l_2$ of an admissible path $(v; l)$ decomposes uniquely into multiplicatively compatible admissible paths $q_1$ and $q_2$.
+
+For any field $k$ (in an arbitrary universe; lifting $\mathrm{Adm}(Q)$ into that universe affects neither cardinality nor algebra structure), let $A = Q.\mathrm{Alg}(k)$ (also written $kQ/I$) be the $k$-vector space with basis $\{[q] : q \in \mathrm{Adm}(Q)\}$, equipped with the unique $k$-bilinear multiplication defined on basis elements by
+
+\begin{equation}\label{eq:14}
+[q_1] \cdot [q_2] = \begin{cases} [q_1 \diamond q_2], & \text{if } q_1 \text{ and } q_2 \text{ are multiplicatively compatible}, \\ 0, & \text{otherwise}. \end{cases}
+\end{equation}
+
+\begin{proposition}[Algebra structure, opposite duality, split-basicness, and connectedness]
+Let $Q = (V, E, s, t, R)$ be a quadratic-monomial quiver with $V$ and $\mathrm{Adm}(Q)$ finite, and let $k$ be any field. Put $A = kQ/I$.
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item The multiplication \eqref{eq:14} makes $A$ an associative unital finite-dimensional $k$-algebra with identity $1_A = \sum_{v \in V} [e_v]$, pairwise orthogonal idempotents $\{[e_v]\}_{v \in V}$, and $\dim_k(A) = |\mathrm{Adm}(Q)|$.
+\item Path reversal $(v; [a_1, \dots, a_\ell]) \mapsto (\mathrm{target}; [a_\ell, \dots, a_1])$ is a bijection $\mathrm{rev} : \mathrm{Adm}(Q) \overset{\sim}{\to} \mathrm{Adm}(Q^{\mathrm{op}})$ inducing a $k$-algebra isomorphism $A^{\mathrm{op}} \overset{\sim}{\to} kQ^{\mathrm{op}}/I^{\mathrm{op}}$. Consequently, $\mathrm{gldim}(A^{\mathrm{op}}) = \mathrm{gldim}(kQ^{\mathrm{op}}/I^{\mathrm{op}})$, and any complete irredundant simple family over $kQ^{\mathrm{op}}/I^{\mathrm{op}}$ pulls back to one over $A^{\mathrm{op}}$ with the exact same projective-dimension tuple.
+\item Let $I_+ \subseteq A$ be the subspace spanned by $\{[q] : q \in \mathrm{Adm}(Q),\ |q| \ge 1\}$. Then $I_+$ is a two-sided ideal of $A$ satisfying $I_+^{B + 1} = 0$ for any path bound $B$ of $Q$, and when $V = \mathrm{Fin}(t)$ the projection $\pi : A \to k^t$, $\sum_q \lambda_q [q] \mapsto (\lambda_{e_v})_{v \in \mathrm{Fin}(t)}$, is a surjective $k$-algebra homomorphism with $\ker(\pi) = I_+$. Thus $A$ is split-basic with $t$ simple modules.
+\item If $Q$ is weakly connected, then $A$ is a connected ring.
+\end{enumerate}
+
+\end{proposition}
+
+\begin{proof}
+(1) For any three basis elements $[q_1], [q_2], [q_3]$, both $([q_1] [q_2]) [q_3]$ and $[q_1] ([q_2] [q_3])$ equal $[(q_1 \diamond q_2) \diamond q_3] = [q_1 \diamond (q_2 \diamond q_3)]$ when both adjacent pairs $(q_1, q_2)$ and $(q_2, q_3)$ are multiplicatively compatible (when $q_2 = e_v$ is trivial with $\mathrm{start}(q_1) = v = \mathrm{target}(q_3)$, we have $[q_1][e_v] = [q_1]$ and $[e_v][q_3] = [q_3]$, so both $([q_1][e_v])[q_3]$ and $[q_1]([e_v][q_3])$ reduce directly to $[q_1][q_3]$, agreeing whether or not $l_1$ and $l_3$ form a forbidden boundary pair; when $q_2$ has $|q_2| \ge 1$, the two boundary checks separate cleanly into $(\mathrm{last}(l_1), \mathrm{head}(l_2)) \notin R$ and $(\mathrm{last}(l_2), \mathrm{head}(l_3)) \notin R$), and both equal $0$ otherwise. For any $q \in \mathrm{Adm}(Q)$, $[e_u][q] = [q]$ if $u = \mathrm{target}(q)$ and $0$ otherwise, while $[q][e_u] = [q]$ if $u = \mathrm{start}(q)$ and $0$ otherwise; summing over $u \in V$ gives $1_A \cdot [q] = [q] \cdot 1_A = [q]$. Since $A$ has finite basis $\mathrm{Adm}(Q)$, $\dim_k(A) = |\mathrm{Adm}(Q)|$.
+
+(2) Induction on $|q|$ checks that $\mathrm{rev}(q) \in \mathrm{Adm}(Q^{\mathrm{op}})$, with $\mathrm{rev} \circ \mathrm{rev} = \mathrm{id}$, $\mathrm{start}(\mathrm{rev}(q)) = \mathrm{target}(q)$, $\mathrm{target}(\mathrm{rev}(q)) = \mathrm{start}(q)$, and $\mathrm{rev}(q_1 \diamond q_2) = \mathrm{rev}(q_2) \diamond \mathrm{rev}(q_1)$ whenever $(q_1, q_2)$ is compatible. Thus $[q] \mapsto [\mathrm{rev}(q)]$ extends linearly to an algebra isomorphism $A^{\mathrm{op}} \overset{\sim}{\to} kQ^{\mathrm{op}}/I^{\mathrm{op}}$. Any ring isomorphism induces an exact $k$-linear equivalence of module categories preserving simple objects, projectives, and projective dimensions.
+
+(3) Since $|q_1 \diamond q_2| = |q_1| + |q_2|$, the filtration $I_+^{(m)} = \mathrm{span}_k\{[q] : |q| \ge m\}$ satisfies $I_+^{(m_1)} \cdot I_+^{(m_2)} \subseteq I_+^{(m_1 + m_2)}$, so $I_+^{B + 1} \subseteq I_+^{(B + 1)} = 0$ because no admissible path has length $\ge B + 1$. For two elements $x, y \in A$, the coefficient of $[e_v]$ in $x y$ is the product of the $[e_v]$-coefficients of $x$ and $y$ (as $q_1 \diamond q_2 = e_v$ forces $q_1 = q_2 = e_v$), so $\pi$ is a $k$-algebra homomorphism, surjective onto $k^t$ since $\pi([e_v])$ is the $v$-th standard basis vector, with kernel $I_+$.
+
+(4) Suppose $Q$ is weakly connected. Since $V$ is nonempty, pick $v_0 \in V$; the coefficient of $[e_{v_0}]$ in $1_A$ is $1 \ne 0$, so $A$ is nontrivial. Let $e = \sum_q c_q [q] \in A$ be a central idempotent, and write $c(v) = c_{e_v} \in k$. Since $\pi(e^2) = \pi(e)$, each $c(v)$ satisfies $c(v)^2 = c(v)$, hence $c(v) \in \{0, 1\}$. For every arrow $a \in E$, comparing the coefficient of $[(s(a); [a])]$ in $e \cdot [(s(a); [a])]$ and $[(s(a); [a])] \cdot e$ gives $c(t(a)) = c(s(a))$ (because the only factorization of a length-$1$ path is $(e_{t(a)}, a)$ or $(a, e_{s(a)})$). By weak connectedness, $c(v) = c(v_0)$ is constant across all $v \in V$.
+
+If $c(v_0) = 0$, then $e \in I_+$; iterating $e = e^2$ gives $e = e^{2^m} \in I_+^{B + 1} = 0$ for $2^m \ge B + 1$, so $e = 0$. If $c(v_0) = 1$, then $1_A - e$ is a central idempotent whose $[e_v]$-coefficients all equal $0$, hence $1_A - e = 0$ and $e = 1_A$. Thus $A$ is connected.
+\end{proof}
+
+\subsection{Simple modules, arrow modules, and the master projective-dimension theorem}
+
+Retain the assumptions of Proposition 3.2 with $A = kQ/I$. For each vertex $v \in V$:
+
+\begin{itemize}[leftmargin=1.8em]
+\item Define the \emph{vertex simple module} $S_v$ as the $1$-dimensional $k$-vector space $k$ with left $A$-action $x \cdot \lambda = x_{e_v} \lambda$ (where $x_{e_v}$ is the $[e_v]$-coefficient of $x$). Since $I_+$ acts as $0$ and $[e_u]$ acts as $\delta_{u, v}$, $S_v$ is a well-defined simple left $A$-module (every nonzero element generates $S_v$ over $k$, hence over $A$), and for $u \ne v$ there is no nonzero $A$-linear map $f : S_u \to S_v$ because $f(1) = f([e_u] \cdot 1) = [e_u] \cdot f(1) = 0$. Conversely, let $M$ be any simple left $A$-module. Since $I_+ M$ is an $A$-submodule of $M$ and $I_+^{B + 1} = 0$, we must have $I_+ M = 0$ (otherwise $I_+ M = M$ iterates to $0 = I_+^{B + 1} M = M$, impossible). Picking $m \in M \setminus \{0\}$, we have $m = 1_A \cdot m = \sum_{v \in V} [e_v] m$, so $[e_v] m \ne 0$ for some $v \in V$; the map $S_v \to M$, $\lambda \mapsto \lambda ([e_v] m)$, is then a nonzero $A$-linear map between simple modules, hence an isomorphism. When $V = \mathrm{Fin}(t)$, $(S_v)_{v \in \mathrm{Fin}(t)}$ is therefore a complete irredundant simple family of $A$.
+\item Define the \emph{vertex projective module} $P_v = A [e_v] = \mathrm{span}_k\{[q] \in A : \mathrm{start}(q) = v\} \subseteq A$. Because $A = \bigoplus_{v \in V} P_v$ as a left $A$-module (via $1_A = \sum_{v \in V} [e_v]$), each $P_v$ is a direct summand of the free module $A$, hence projective.
+\item For each arrow $a \in E$, define the \emph{arrow module} $M_a = A [(s(a); [a])] = \mathrm{span}_k\{[q] \in A : \mathrm{last}(q) = a\} \subseteq P_{s(a)}$, where $\mathrm{last}(q)$ denotes the rightmost (first-applied) arrow of $q$. Note that $[(s(a); [a])] \in M_a \setminus \{0\}$, so $M_a$ is always nonzero.
+\end{itemize}
+
+\begin{theorem}[Master resolution and projective-dimension theorem for $kQ/I$]
+Let $Q = (V, E, s, t, R)$ be a quadratic-monomial quiver with $V$, $E$, and $\mathrm{Adm}(Q)$ finite, and let $k$ be any field. Set $A = kQ/I$.
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item (Vertex short exact sequence.) For every $v \in V$, there is a canonical short exact sequence of left $A$-modules
+\begin{equation}\label{eq:15}
+0 \longrightarrow \bigoplus_{a \in E : s(a) = v} M_a \xrightarrow{\ \iota_v\ } P_v \xrightarrow{\ \varepsilon_v\ } S_v \longrightarrow 0.
+\end{equation}
+
+\item (Arrow short exact sequence.) For every $a \in E$, right multiplication by $[(s(a); [a])]$ defines a surjective $A$-linear map $\rho_a : P_{t(a)} \to M_a$ fitting into a canonical short exact sequence of left $A$-modules
+\begin{equation}\label{eq:16}
+0 \longrightarrow \bigoplus_{b \in E : (b, a) \in R} M_b \xrightarrow{\ \kappa_a\ } P_{t(a)} \xrightarrow{\ \rho_a\ } M_a \longrightarrow 0.
+\end{equation}
+
+\item (Non-projectivity criterion.) For every $a \in E$, the arrow module $M_a$ is projective if and only if $\{b \in E : (b, a) \in R\} = \emptyset$. Likewise, for every $v \in V$, the simple module $S_v$ is projective if and only if $\{a \in E : s(a) = v\} = \emptyset$.
+\item (Exact recursive projective dimensions.) For every $d \in \mathbb{N}$, $a \in E$, and $v \in V$:
+\begin{equation}\label{eq:17}
+\mathrm{pd}_A(M_a) < d + 1 \iff \forall b \in E,\ (b, a) \in R \implies \mathrm{pd}_A(M_b) < d,
+\end{equation}
+
+\begin{equation}\label{eq:18}
+\mathrm{pd}_A(S_v) < d + 1 \iff \forall a \in E,\ s(a) = v \implies \mathrm{pd}_A(M_a) < d.
+\end{equation}
+
+Consequently, if maps $d_E : E \to \mathbb{N}$ and $p : V \to \mathbb{N}$ satisfy:
+
+\begin{itemize}[leftmargin=1.8em]
+\item for all $a, b \in E$ with $(b, a) \in R$, $d_E(b) + 1 \le d_E(a)$, and whenever $d_E(a) \ge 1$ there exists $b \in E$ with $(b, a) \in R$ and $d_E(a) = d_E(b) + 1$;
+\item for all $a \in E$, $d_E(a) + 1 \le p(s(a))$, and for every $v \in V$ with $p(v) \ge 1$ there exists $a \in E$ with $s(a) = v$ and $p(v) = d_E(a) + 1$;
+\end{itemize}
+then $\mathrm{pd}_A(M_a) = d_E(a)$ for all $a \in E$ and $\mathrm{pd}_A(S_v) = p(v)$ for all $v \in V$. If moreover $V = \mathrm{Fin}(t)$ is nonempty, then $\mathrm{gldim}(A) = \max_{v \in \mathrm{Fin}(t)} p(v)$.
+
+\end{enumerate}
+
+\end{theorem}
+
+\begin{proof}
+(1) The map $\varepsilon_v : P_v \to S_v$, $x \mapsto x_{e_v}$, is $A$-linear and surjective ($\varepsilon_v([e_v]) = 1$), with kernel $\mathrm{span}_k\{[q] : \mathrm{start}(q) = v,\ |q| \ge 1\}$. Every admissible path $q$ with $\mathrm{start}(q) = v$ and $|q| \ge 1$ has a unique rightmost arrow $a = \mathrm{last}(q) \in E$, which satisfies $s(a) = v$. Thus the subspaces $\{M_a\}_{s(a) = v}$ have pairwise disjoint basis sets whose union is the basis of $\ker(\varepsilon_v)$, so summation $\iota_v$ is injective with image $\ker(\varepsilon_v)$.
+
+(2) Write $\bar{a} = [(s(a); [a])]$. For every admissible path $q$ with $\mathrm{start}(q) = t(a)$, consider $[q] \cdot \bar{a}$. If $|q| = 0$, then $q = e_{t(a)}$ and $[e_{t(a)}] \cdot \bar{a} = \bar{a}$. If $|q| \ge 1$, let $b = \mathrm{last}(q)$, so $s(b) = t(a)$; by \eqref{eq:14}, $[q] \cdot \bar{a} = 0$ if $(b, a) \in R$, and $[q] \cdot \bar{a} = [q \diamond (s(a); [a])]$ if $(b, a) \notin R$. As $q$ ranges over $\{q \in \mathrm{Adm}(Q) : \mathrm{start}(q) = t(a)\}$ outside $\bigcup_{(b, a) \in R} \{q : \mathrm{last}(q) = b\}$, the products $[q \diamond (s(a); [a])]$ form a bijection onto the basis $\{[q'] \in \mathrm{Adm}(Q) : \mathrm{last}(q') = a\}$ of $M_a$ (inverse given by dropping the last arrow $a$). Thus $\rho_a$ is surjective and $\ker(\rho_a) = \mathrm{span}_k\{[q] : \mathrm{start}(q) = t(a),\ |q| \ge 1,\ (\mathrm{last}(q), a) \in R\}$. Since every $(b, a) \in R$ already satisfies $s(b) = t(a)$, the basis sets of $\{M_b : (b, a) \in R\}$ partition the basis of $\ker(\rho_a)$, proving exactness of \eqref{eq:16}.
+
+(3) In \eqref{eq:16}, if $\{b : (b, a) \in R\} = \emptyset$, then $\rho_a : P_{t(a)} \overset{\sim}{\to} M_a$ is an isomorphism and $M_a$ is projective. Conversely, suppose $M_a$ is projective and $(b_0, a) \in R$. Then \eqref{eq:16} splits: there is an $A$-linear section $\sigma : M_a \to P_{t(a)}$ with $\rho_a \circ \sigma = \mathrm{id}_{M_a}$. Write $\sigma(\bar{a}) = \lambda [e_{t(a)}] + y$ with $\lambda \in k$ and $y \in P_{t(a)} \cap I_+$. Applying $\rho_a$ gives $\bar{a} = \lambda \bar{a} + y \bar{a}$. Because $y \in I_+$, every path in $y \bar{a}$ has length $\ge 2$, whereas $\bar{a}$ has length $1$; comparing the $\bar{a}$-coefficient yields $\lambda = 1$. Now left-multiply $\sigma(\bar{a})$ by $\bar{b}_0 = [(s(b_0); [b_0])]$: since $(b_0, a) \in R$, we have $\bar{b}_0 \cdot \bar{a} = 0$, so
+
+\[
+0 = \sigma(\bar{b}_0 \cdot \bar{a}) = \bar{b}_0 \cdot \sigma(\bar{a}) = \bar{b}_0 \cdot [e_{t(a)}] + \bar{b}_0 \cdot y = \bar{b}_0 + \bar{b}_0 \cdot y,
+\]
+
+using $s(b_0) = t(a)$ in $\bar{b}_0 \cdot [e_{t(a)}] = \bar{b}_0$. Every path occurring in $\bar{b}_0 \cdot y$ has length $\ge 2$, whereas $\bar{b}_0$ has length $1$, so comparing the $\bar{b}_0$-coefficient gives $1 = 0$ in $k$, a contradiction. By the exact same argument on \eqref{eq:15}, if $S_v$ is projective and $s(a_0) = v$, a section $\sigma : S_v \to P_v$ satisfies $\sigma(1) = [e_v] + y$ with $y \in P_v \cap I_+$, and multiplying by $\bar{a}_0$ yields $0 = \sigma(\bar{a}_0 \cdot 1) = \bar{a}_0 + \bar{a}_0 \cdot y$, forcing $1 = 0$ by length comparison.
+
+(4) For $d = 0$, $\mathrm{pd}_A(M_a) < 1$ means $M_a$ is projective, which by (3) holds if and only if no $b$ satisfies $(b, a) \in R$; since each $M_b \ne 0$, the condition $\mathrm{pd}_A(M_b) < 0$ is false for every $b$, proving \eqref{eq:17} at $d = 0$. For $d = m + 1$, syzygy dimension shifting on \eqref{eq:16} and direct-sum closure give $\mathrm{pd}_A(M_a) < m + 2 \iff \mathrm{pd}_A(\bigoplus_{(b, a) \in R} M_b) < m + 1 \iff \forall b,\ (b, a) \in R \implies \mathrm{pd}_A(M_b) < m + 1$. Identical reasoning on \eqref{eq:15} proves \eqref{eq:18}.
+
+Given $d_E$ and $p$ satisfying the recursive conditions, strong induction on $d = d_E(a)$ shows $\mathrm{pd}_A(M_a) < d_E(a) + 1$ and $\neg(\mathrm{pd}_A(M_a) < d_E(a))$ for every $a \in E$: by \eqref{eq:17}, every $(b, a) \in R$ has $d_E(b) < d_E(a)$, so $\mathrm{pd}_A(M_b) < d_E(b) + 1 \le d_E(a)$ yields $\mathrm{pd}_A(M_a) < d_E(a) + 1$; for the lower bound, if $d_E(a) = 0$ then $M_a \ne 0$ gives $\neg(\mathrm{pd}_A(M_a) < 0)$, while if $d_E(a) = m + 1$ the witness $(b, a) \in R$ with $d_E(b) = m$ satisfies $\neg(\mathrm{pd}_A(M_b) < m)$, so \eqref{eq:17} gives $\neg(\mathrm{pd}_A(M_a) < m + 1)$. Hence $\mathrm{pd}_A(M_a) = d_E(a)$. Plugging this into \eqref{eq:18} similarly yields $\mathrm{pd}_A(S_v) < p(v) + 1$ and $\neg(\mathrm{pd}_A(S_v) < p(v))$, so $\mathrm{pd}_A(S_v) = p(v)$. Finally, when $V = \mathrm{Fin}(t)$ is nonempty, $A$ is nontrivial and finite-dimensional over $k$, hence left Artinian, and Lemma 2.1 gives $\mathrm{gldim}(A) = \max_{v \in \mathrm{Fin}(t)} p(v)$.
+\end{proof}
+
+\section{The Fibonacci Two-Vertex Core, Minimum Dimension, and Rigidity}
+
+We now construct the two-vertex Fibonacci quiver $\mathcal{F}_n$ (corresponding to the quadratic-monomial family studied by Happel \cite{Hap91} following Green), compute its exact path counts, Cartan determinant, and left/right projective dimensions, and establish Theorem E.
+
+\subsection{Definition and Fibonacci recurrences of \texorpdfstring{$\mathcal{F}_n$}{F\_\allowbreak{}n}}
+
+\begin{definition}
+For every integer $n \ge 0$, the \emph{Fibonacci quadratic-monomial quiver} $\mathcal{F}_n$ has vertex set $\mathrm{Fin}(2) = \{0, 1\}$, arrow set $\mathrm{Fin}(n) = \{0, 1, \dots, n - 1\}$, source and target maps
+
+\begin{equation}\label{eq:19}
+s(m) = (m + 1) \bmod 2, \qquad t(m) = (m + 2) \bmod 2 = m \bmod 2 \qquad (m \in \mathrm{Fin}(n)),
+\end{equation}
+
+and forbidden length-two relation
+
+\begin{equation}\label{eq:20}
+(j, i) \in R_{\mathcal{F}_n} \iff i < j \ \text{and}\ j \not\equiv i \pmod{2}.
+\end{equation}
+
+\end{definition}
+
+Whenever $j \not\equiv i \pmod{2}$, one has $j + 1 \equiv i + 2 \pmod{2}$, so $s(j) = t(i)$ and the composability condition holds. Thus arrow $0$ goes $1 \to 0$, arrow $1$ goes $0 \to 1$, arrow $2$ goes $1 \to 0$, and in general arrows of even index go $1 \to 0$ while arrows of odd index go $0 \to 1$. Notice that two arrows $(j, i)$ are composable ($s(j) = t(i)$) if and only if $j \not\equiv i \pmod{2}$; combining this with \eqref{eq:20}, an ordered pair $(j, i)$ can appear consecutively in an admissible path if and only if
+
+\begin{equation}\label{eq:21}
+j < i \quad \text{and} \quad j \not\equiv i \pmod{2}.
+\end{equation}
+
+Consequently, the indices along every admissible path $[a_1, a_2, \dots, a_\ell]$ of $\mathcal{F}_n$ strictly increase from left to right ($0 \le a_1 < a_2 < \dots < a_\ell \le n - 1$) and alternate in parity. In particular, every admissible path of $\mathcal{F}_n$ has length at most $n$, so $\mathrm{Adm}(\mathcal{F}_n)$ is finite, and for $n \ge 1$ arrow $0 : 1 \to 0$ renders $\mathcal{F}_n$ weakly connected.
+
+\begin{lemma}[Step bijection, Cartan recurrence, and Fibonacci counts]
+For every $n \ge 0$, write $u_n = (n + 1) \bmod 2 \in \mathrm{Fin}(2)$ and $w_n = (n + 2) \bmod 2 = 1 - u_n \in \mathrm{Fin}(2)$, so the top arrow $n \in \mathrm{Fin}(n + 1)$ of $\mathcal{F}_{n + 1}$ has $s(n) = u_n$ and $t(n) = w_n$.
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item (Step bijection.) There is a canonical bijection
+\begin{equation}\label{eq:22}
+\mathrm{Adm}(\mathcal{F}_{n + 1}) \xrightarrow{\ \sim\ } \mathrm{Adm}(\mathcal{F}_n) \sqcup \{q \in \mathrm{Adm}(\mathcal{F}_n) : \mathrm{start}(q) = w_n\},
+\end{equation}
+
+preserving targets on both summands, preserving starts on the first summand, and sending every path in the second summand (via right-appending arrow $n$) to a path with start $u_n$.
+
+\item (Cartan recurrence and unit determinant.) For all $u, v \in \mathrm{Fin}(2)$,
+\begin{equation}\label{eq:23}
+(C_{\mathcal{F}_{n + 1}})_{u, v} = (C_{\mathcal{F}_n})_{u, v} + \begin{cases} (C_{\mathcal{F}_n})_{u, w_n}, & \text{if } v = u_n, \\ 0, & \text{if } v \ne u_n, \end{cases}
+\end{equation}
+
+and $\det(C_{\mathcal{F}_n}) = 1$ for every $n \ge 0$.
+
+\item (Exact Fibonacci path counts.) With $(F_m)_{m \ge 0}$ normalized by \eqref{eq:2}, for every $n \ge 0$:
+\begin{equation}\label{eq:24}
+|\{q \in \mathrm{Adm}(\mathcal{F}_n) : \mathrm{start}(q) = (n + 1) \bmod 2\}| = F_{n + 1},
+\end{equation}
+
+\begin{equation}\label{eq:25}
+|\{q \in \mathrm{Adm}(\mathcal{F}_n) : \mathrm{start}(q) = (n + 2) \bmod 2\}| = F_{n + 2},
+\end{equation}
+
+\begin{equation}\label{eq:26}
+|\mathrm{Adm}(\mathcal{F}_n)| = F_{n + 3}, \qquad |\{q \in \mathrm{Adm}(\mathcal{F}_n) : \mathrm{target}(q) = 1\}| = F_{n + 1}.
+\end{equation}
+
+\end{enumerate}
+
+\end{lemma}
+
+\begin{proof}
+(1) Let $q = (v; l) \in \mathrm{Adm}(\mathcal{F}_{n + 1})$. Since the indices in $l$ strictly increase toward the tail, the largest arrow $n$ can appear only as the final entry $\mathrm{last}(l)$: if $l$ does not end with $n$, all arrows of $l$ lie in $\mathrm{Fin}(n)$ and $q \in \mathrm{Adm}(\mathcal{F}_n)$; if $l = l' \mathbin{\Vert} [n]$, then $v = s(n) = u_n$, and dropping $n$ leaves an admissible path $q' = (w_n; l') \in \mathrm{Adm}(\mathcal{F}_n)$ (because if $l'$ ends with $a$, then $a < n$ and $s(a) = t(n) = w_n$, so $(a, n) \notin R_{\mathcal{F}_{n + 1}}$ automatically by \eqref{eq:21}). Conversely, every $q' \in \mathrm{Adm}(\mathcal{F}_n)$ with $\mathrm{start}(q') = w_n$ concatenates on the right with $(u_n; [n])$ to give an admissible path of $\mathcal{F}_{n + 1}$ with start $u_n$ and target $\mathrm{target}(q')$.
+
+(2) Partitioning $\{q \in \mathrm{Adm}(\mathcal{F}_{n + 1}) : \mathrm{start}(q) = v,\ \mathrm{target}(q) = u\}$ under \eqref{eq:22} gives \eqref{eq:23} immediately: the column $v = u_n$ is replaced by the sum of column $u_n$ and column $w_n$, while column $w_n$ is unchanged. This is an elementary column addition ($u_n \ne w_n$), so $\det(C_{\mathcal{F}_{n + 1}}) = \det(C_{\mathcal{F}_n})$. At $n = 0$, the only admissible paths are $e_0$ and $e_1$, so $C_{\mathcal{F}_0} = I_2$ and $\det(C_{\mathcal{F}_0}) = 1$. Induction yields $\det(C_{\mathcal{F}_n}) = 1$ for all $n \ge 0$.
+
+(3) Write $\alpha_n(v) = |\{q \in \mathrm{Adm}(\mathcal{F}_n) : \mathrm{start}(q) = v\}|$. By \eqref{eq:22}, $\alpha_{n + 1}(w_n) = \alpha_n(w_n)$ and $\alpha_{n + 1}(u_n) = \alpha_n(u_n) + \alpha_n(w_n)$. We prove \eqref{eq:24} and \eqref{eq:25} simultaneously by induction on $n$. For $n = 0$, $\alpha_0(1) = 1 = F_1$ and $\alpha_0(0) = 1 = F_2$. Assuming \eqref{eq:24} and \eqref{eq:25} for $n$, note that $((n + 1) + 1) \bmod 2 = w_n$ and $((n + 1) + 2) \bmod 2 = u_n$, so
+
+\[
+\begin{aligned}
+\alpha_{n + 1}(w_n) &= \alpha_n(w_n) = F_{n + 2}, \\
+\alpha_{n + 1}(u_n) &= \alpha_n(u_n) + \alpha_n(w_n) = F_{n + 1} + F_{n + 2} = F_{n + 3},
+\end{aligned}
+\]
+
+completing the induction. Summing over the two distinct vertices $u_n, w_n \in \mathrm{Fin}(2)$ gives $|\mathrm{Adm}(\mathcal{F}_n)| = F_{n + 1} + F_{n + 2} = F_{n + 3}$.
+
+Finally, let $\beta_n(u, v) = (C_{\mathcal{F}_n})_{u, v}$ and $\tau_n = |\{q \in \mathrm{Adm}(\mathcal{F}_n) : \mathrm{target}(q) = 1\}| = \beta_n(1, 0) + \beta_n(1, 1) = \beta_n(1, u_n) + \beta_n(1, w_n)$. By \eqref{eq:23} applied to $u = 1$, $\beta_{n + 1}(1, w_n) = \beta_n(1, w_n)$ and $\beta_{n + 1}(1, u_n) = \beta_n(1, u_n) + \beta_n(1, w_n)$. Induction on $n \ge 1$ gives $\beta_n(1, u_n) = F_{n - 1}$ and $\beta_n(1, w_n) = F_n$: at $n = 1$, we have $u_1 = 0$, $w_1 = 1$, and $\mathrm{Adm}(\mathcal{F}_1) = \{e_0, e_1, (1; [0])\}$, so $\beta_1(1, u_1) = \beta_1(1, 0) = 0 = F_0$ and $\beta_1(1, w_1) = \beta_1(1, 1) = 1 = F_1$; advancing from $n$ to $n + 1$ with $u_{n + 1} = w_n$ and $w_{n + 1} = u_n$ gives $\beta_{n + 1}(1, u_{n + 1}) = \beta_{n + 1}(1, w_n) = \beta_n(1, w_n) = F_n$ and $\beta_{n + 1}(1, w_{n + 1}) = \beta_{n + 1}(1, u_n) = \beta_n(1, u_n) + \beta_n(1, w_n) = F_{n - 1} + F_n = F_{n + 1}$. Hence for every $n \ge 1$, $\tau_n = F_{n - 1} + F_n = F_{n + 1}$, while at $n = 0$ we have $\tau_0 = 1 = F_1$.
+\end{proof}
+
+\subsection{Proof of Theorem E}
+
+\begin{proof}[Proof of Theorem~E]
+(1) Fix a field $k$ and $n \ge 1$, and set $\Phi_{k, n} = k\mathcal{F}_n / I$. By Proposition 3.2 and Lemma 4.2, $\Phi_{k, n}$ is a connected split-basic finite-dimensional $k$-algebra with $2$ simple modules, $\dim_k(\Phi_{k, n}) = |\mathrm{Adm}(\mathcal{F}_n)| = F_{n + 3}$, and $\det(C_{\mathcal{F}_n}) = 1$.
+
+To compute the left simple projective dimensions, define $d_E : \mathrm{Fin}(n) \to \mathbb{N}$ by $d_E(m) = n - 1 - m$ and $p : \mathrm{Fin}(2) \to \mathbb{N}$ by $p(0) = n - 1$, $p(1) = n$. Check the hypotheses of Theorem 3.3(4):
+
+\begin{itemize}[leftmargin=1.8em]
+\item If $(j, i) \in R_{\mathcal{F}_n}$, then $i < j \le n - 1$, so $d_E(j) + 1 = n - j \le n - 1 - i = d_E(i)$. If $d_E(i) \ge 1$, then $i + 1 < n$, and $j = i + 1$ satisfies $i < j$, $j \not\equiv i \pmod{2}$ (hence $(j, i) \in R_{\mathcal{F}_n}$), and $d_E(i) = d_E(j) + 1$.
+\item For any $m \in \mathrm{Fin}(n)$: if $s(m) = 1$, then $d_E(m) + 1 = n - m \le n = p(1)$; if $s(m) = 0$, then $(m + 1) \bmod 2 = 0$, so $m$ is odd, hence $m \ge 1$ and $d_E(m) + 1 = n - m \le n - 1 = p(0)$. Conversely, $p(1) = n \ge 1$ is witnessed by $m = 0$ ($s(0) = 1$, $d_E(0) + 1 = n$), and when $p(0) = n - 1 \ge 1$ (so $n \ge 2$), $p(0)$ is witnessed by $m = 1 \in \mathrm{Fin}(n)$ ($s(1) = 0$, $d_E(1) + 1 = n - 1$).
+\end{itemize}
+
+By Theorem 3.3(4), $\mathrm{pd}_{\Phi_{k, n}}(S_0) = n - 1$, $\mathrm{pd}_{\Phi_{k, n}}(S_1) = n$, $\phi(\Phi_{k, n}) = (n - 1) + n = 2 n - 1$, and $\mathrm{gldim}(\Phi_{k, n}) = \max(n - 1, n) = n$.
+
+For the opposite algebra $\Phi_{k, n}^{\mathrm{op}} \cong k\mathcal{F}_n^{\mathrm{op}} / I^{\mathrm{op}}$, define $d_E^{\mathrm{op}}(m) = m$ on $\mathrm{Fin}(n)$ and $p^{\mathrm{op}} : \mathrm{Fin}(2) \to \mathbb{N}$ by $p^{\mathrm{op}}((n - 1) \bmod 2) = n$ and $p^{\mathrm{op}}(n \bmod 2) = n - 1$:
+
+\begin{itemize}[leftmargin=1.8em]
+\item If $(i, j) \in R_{\mathcal{F}_n}^{\mathrm{op}}$, then $(j, i) \in R_{\mathcal{F}_n}$, so $i < j$ and $d_E^{\mathrm{op}}(i) + 1 \le d_E^{\mathrm{op}}(j)$. If $d_E^{\mathrm{op}}(j) = j \ge 1$, then $i = j - 1$ satisfies $(j, i) \in R_{\mathcal{F}_n}$, hence $(i, j) \in R_{\mathcal{F}_n}^{\mathrm{op}}$, and $d_E^{\mathrm{op}}(j) = d_E^{\mathrm{op}}(i) + 1$.
+\item For any $m \in \mathrm{Fin}(n)$, $s^{\mathrm{op}}(m) = t(m) = m \bmod 2$. Always $m + 1 \le n$, and if $m \bmod 2 = n \bmod 2$ then $m \le n - 2$ (as $m < n$ prevents $m = n$), giving $m + 1 \le n - 1 = p^{\mathrm{op}}(n \bmod 2)$. The witness for $(n - 1) \bmod 2$ is $m = n - 1$ ($d_E^{\mathrm{op}}(n - 1) + 1 = n$), and when $n \ge 2$ the witness for $n \bmod 2$ is $m = n - 2$ ($s^{\mathrm{op}}(n - 2) = n \bmod 2$ and $d_E^{\mathrm{op}}(n - 2) + 1 = n - 1$).
+\end{itemize}
+
+By Theorem 3.3(4) and Proposition 3.2(2), $\mathrm{gldim}(\Phi_{k, n}^{\mathrm{op}}) = n$ and $\phi(\Phi_{k, n}^{\mathrm{op}}) = n + (n - 1) = 2 n - 1$.
+
+(2) Let $Q = (\mathrm{Fin}(2), E, s, t, R)$ be any quadratic-monomial quiver with $E$ and $\mathrm{Adm}(Q)$ finite such that $A = kQ/I$ satisfies $\mathrm{gldim}(A) = n \ge 1$.
+
+\emph{Step 1 (Arrow depths).} For every arrow $a \in E$, the vertex simple $S_{s(a)}$ satisfies $\mathrm{pd}_A(S_{s(a)}) < n + 1$, so \eqref{eq:18} yields $\mathrm{pd}_A(M_a) < n$. Because $M_a \ne 0$, there is a unique integer $\delta(a) \in \{0, 1, \dots, n - 1\}$ with $\mathrm{pd}_A(M_a) = \delta(a)$. By \eqref{eq:17}:
+
+\begin{itemize}[leftmargin=1.8em]
+\item whenever $(b, a) \in R$, we have $\mathrm{pd}_A(M_b) < \delta(a)$, hence $\delta(b) < \delta(a)$;
+\item whenever $\delta(a) = d + 1$, there exists $b \in E$ with $(b, a) \in R$ and $\delta(b) = d$ (otherwise every $(b, a) \in R$ would satisfy $\delta(b) \le d - 1$, giving $\mathrm{pd}_A(M_a) < d + 1$ by \eqref{eq:17}, contradiction).
+\end{itemize}
+
+Moreover, by Theorem~A(1) there exists $v \in \mathrm{Fin}(2)$ with $\mathrm{pd}_A(S_v) = n$; if $\delta(a) \le n - 2$ held for all $a \in E$, then \eqref{eq:18} would yield $\mathrm{pd}_A(S_v) < n$, contradiction. Thus there exists $a_0 \in E$ with $\delta(a_0) = n - 1$.
+
+\emph{Step 2 (Absence of loops).} No arrow $a \in E$ has $s(a) = t(a)$. Indeed, $(a, a) \notin R$ because $\delta(a) < \delta(a)$ is impossible; if $s(a) = t(a)$, then $(s(a); [a, a, \dots, a])$ of length $\ell$ would lie in $\mathrm{Adm}(Q)$ for every $\ell \ge 1$, contradicting finiteness of $\mathrm{Adm}(Q)$.
+
+\emph{Step 3 (Embedded relation chain).} Starting from $f(0) = a_0$ with $\delta(f(0)) = n - 1$ and applying Step 1 repeatedly produces a map $f : \mathrm{Fin}(n) \to E$ such that $\delta(f(m)) = n - 1 - m$ for all $m \in \mathrm{Fin}(n)$ and $(f(m + 1), f(m)) \in R$ for all $0 \le m < n - 1$. Since $m \mapsto n - 1 - m$ is strictly decreasing on $\mathrm{Fin}(n)$, the map $f$ is injective. Define the vertex permutation $\sigma \in \mathrm{Sym}(\mathrm{Fin}(2))$ to be the identity if $s(f(0)) = 1$ and the transposition $(0\ 1)$ if $s(f(0)) = 0$, so that $\sigma(1) = s(f(0))$. Since $\mathrm{Fin}(2)$ has only two elements and $Q$ has no loops (Step 2), induction on $m$ yields
+
+\[
+s(f(m)) = \sigma((m + 1) \bmod 2), \qquad t(f(m)) = \sigma((m + 2) \bmod 2) \qquad (m \in \mathrm{Fin}(n)):
+\]
+
+for $m = 0$, $s(f(0)) = \sigma(1)$ and $t(f(0)) \ne s(f(0))$ forces $t(f(0)) = \sigma(0)$; for $m \to m + 1$, composability of $(f(m + 1), f(m)) \in R$ gives $s(f(m + 1)) = t(f(m)) = \sigma((m + 2) \bmod 2)$, and $t(f(m + 1)) \ne s(f(m + 1))$ forces $t(f(m + 1)) = \sigma((m + 3) \bmod 2)$.
+
+\emph{Step 4 (Path embedding and Fibonacci lower bound).} For every pair $j, i \in \mathrm{Fin}(n)$ with $(j, i)$ admissible in $\mathcal{F}_n$ (so $j < i$ and $j \not\equiv i \pmod{2}$ by \eqref{eq:21}), we have $s(f(j)) = t(f(i))$ and $\delta(f(j)) = n - 1 - j > n - 1 - i = \delta(f(i))$, hence $(f(j), f(i)) \notin R$ by Step 1. Therefore the map
+
+\[
+\begin{aligned}
+\Theta : \mathrm{Adm}(\mathcal{F}_n) &\longrightarrow \mathrm{Adm}(Q), \\
+(v; [a_1, \dots, a_\ell]) &\longmapsto (\sigma(v); [f(a_1), \dots, f(a_\ell)]),
+\end{aligned}
+\]
+
+is well defined, and it is injective because both $\sigma$ and $f$ are injective. Taking cardinalities and using Proposition 3.2(1) and \eqref{eq:26} gives
+
+\[
+\dim_k(A) = |\mathrm{Adm}(Q)| \ge |\mathrm{Adm}(\mathcal{F}_n)| = F_{n + 3},
+\]
+
+establishing \eqref{eq:12}.
+
+\emph{Step 5 (Equality and quiver rigidity).} If $(\sigma, f) : \mathcal{F}_n \overset{\sim}{\to} Q$ is an isomorphism of quadratic-monomial quivers, it induces a bijection $\mathrm{Adm}(\mathcal{F}_n) \overset{\sim}{\to} \mathrm{Adm}(Q)$, so $\dim_k(A) = F_{n + 3}$. Conversely, suppose $\dim_k(A) = F_{n + 3}$, so $|\mathrm{Adm}(Q)| = |\mathrm{Adm}(\mathcal{F}_n)|$. Then the injection $\Theta : \mathrm{Adm}(\mathcal{F}_n) \to \mathrm{Adm}(Q)$ between finite sets of equal size is surjective.
+
+First, for any arrow $e \in E$, the length-$1$ path $(s(e); [e]) \in \mathrm{Adm}(Q)$ equals $\Theta(q)$ for some $q \in \mathrm{Adm}(\mathcal{F}_n)$, forcing $q = (v; [m])$ with $f(m) = e$. Hence $f : \mathrm{Fin}(n) \to E$ is surjective, and therefore a bijection.
+
+Second, let $j, i \in \mathrm{Fin}(n)$. If $(f(j), f(i)) \in R$, then Step 1 gives $\delta(f(j)) < \delta(f(i))$, so $n - 1 - j < n - 1 - i$, that is, $i < j$; moreover $s(f(j)) = t(f(i))$ yields $\sigma((j + 1) \bmod 2) = \sigma((i + 2) \bmod 2)$, hence $(j + 1) \bmod 2 = (i + 2) \bmod 2$ and $j \not\equiv i \pmod{2}$, so $(j, i) \in R_{\mathcal{F}_n}$. Conversely, suppose $(j, i) \in R_{\mathcal{F}_n}$, so $i < j$ and $j \not\equiv i \pmod{2}$, which implies $s(f(j)) = t(f(i))$. If $(f(j), f(i)) \notin R$, then $(s(f(i)); [f(j), f(i)])$ would be a length-$2$ admissible path of $Q$, hence equal to $\Theta(v; [j', i'])$ for some admissible length-$2$ path of $\mathcal{F}_n$. Injectivity of $f$ would force $j' = j$ and $i' = i$, while \eqref{eq:21} gives $j' < i'$, contradicting $i < j$. Thus $(f(j), f(i)) \in R \iff (j, i) \in R_{\mathcal{F}_n}$, so $(\sigma, f) : \mathcal{F}_n \overset{\sim}{\to} Q$ is an isomorphism of quadratic-monomial quivers.
+\end{proof}
+
+\section{Complete Classification of the One-Sided Tuple and Sum Spectra}
+
+We now attach to every $n$-admissible tuple $p : \mathrm{Fin}(t) \to \mathbb{N}$ (with $n \ge 1$ and chosen witnesses $p(i_1) = n$ and $p(i_0) = n - 1$, so automatically $i_1 \ne i_0$ and $t \ge 2$) a connected quadratic-monomial quiver $\mathcal{Q}(n, p, i_1, i_0)$ by grafting pure source arrows and pure unkilled sink arrows onto the Fibonacci core on $\{i_0, i_1\}$.
+
+\subsection{Construction and structural invariants of \texorpdfstring{$\mathcal{Q}(n, p, i_1, i_0)$}{Q(n, p, i\_\allowbreak{}1, i\_\allowbreak{}0)}}
+
+\begin{definition}
+Fix $n \ge 1$, $p : \mathrm{Fin}(t) \to \mathbb{N}$, and $i_1, i_0 \in \mathrm{Fin}(t)$. Partition $\mathrm{Fin}(t) \setminus \{i_1, i_0\}$ (assuming $p(v) \le n$ for all $v$) into
+
+\[
+\begin{aligned}
+V_+ &= \{v \in \mathrm{Fin}(t) : v \ne i_1,\ v \ne i_0,\ 1 \le p(v) \le n\}, \\
+V_0 &= \{v \in \mathrm{Fin}(t) : v \ne i_1,\ v \ne i_0,\ p(v) = 0\}.
+\end{aligned}
+\]
+
+Embed $\mathrm{Fin}(2)$ into $\mathrm{Fin}(t)$ via $\iota(0) = i_0$ and $\iota(1) = i_1$. The quadratic-monomial quiver $\mathcal{Q}(n, p, i_1, i_0)$ has vertex set $\mathrm{Fin}(t)$ and finite arrow set
+
+\[
+E = \{\mathrm{core}(m) : m \in \mathrm{Fin}(n)\} \sqcup \{\mathrm{pos}(v) : v \in V_+\} \sqcup \{\mathrm{sink}(v) : v \in V_0\},
+\]
+
+with sources and targets given by
+
+\[
+s(\mathrm{core}(m)) = \iota((m + 1) \bmod 2), \qquad t(\mathrm{core}(m)) = \iota((m + 2) \bmod 2),
+\]
+
+\[
+s(\mathrm{pos}(v)) = v, \qquad t(\mathrm{pos}(v)) = \iota((n - p(v) + 2) \bmod 2) \qquad (v \in V_+),
+\]
+
+\[
+s(\mathrm{sink}(v)) = i_1, \qquad t(\mathrm{sink}(v)) = v \qquad (v \in V_0),
+\]
+
+and forbidden length-two relations defined solely by:
+
+\begin{itemize}[leftmargin=1.8em]
+\item $(\mathrm{core}(j), \mathrm{core}(i)) \in R \iff i < j \text{ and } j \not\equiv i \pmod{2}$;
+\item $(\mathrm{core}(j), \mathrm{pos}(v)) \in R \iff n - p(v) < j \text{ and } j \not\equiv n - p(v) \pmod{2}$;
+\item no other pair of arrows lies in $R$.
+\end{itemize}
+
+\end{definition}
+
+Whenever $j \not\equiv r \pmod{2}$, one has $(j + 1) \bmod 2 = (r + 2) \bmod 2$, so $s(\mathrm{core}(j)) = t(\mathrm{pos}(v))$ for $r = n - p(v)$ and $s(\mathrm{core}(j)) = t(\mathrm{core}(i))$ for $r = i$; hence the composability condition holds. Write $\Lambda_k(n, p, i_1, i_0) = k\mathcal{Q}(n, p, i_1, i_0) / I$.
+
+Notice the geometric design of $\mathrm{pos}(v)$: it acts as a virtual copy of core arrow $m_v = n - p(v) \in \{0, 1, \dots, n - 1\}$ whose source has been detached and moved to the pure source vertex $v$. It is killed on the left by exactly the same core arrows $\mathrm{core}(j)$ ($j > m_v$ of opposite parity) that kill $\mathrm{core}(m_v)$, so its arrow module acquires projective dimension $n - 1 - m_v = p(v) - 1$, giving $\mathrm{pd}(S_v) = p(v)$, while on the right $\mathrm{pos}(v)$ kills nothing, giving $\mathrm{pd}^{\mathrm{op}}(S_v) = 0$. Meanwhile each $\mathrm{sink}(v)$ ($v \in V_0$) has no outgoing arrows from $v$ (so $\mathrm{pd}(S_v) = 0$) and enters no relation at all (so $M_{\mathrm{sink}(v)}$ is projective on both sides, contributing $\mathrm{pd}(M_{\mathrm{sink}(v)}) + 1 = 1 \le n = p(i_1)$ on the left and $\mathrm{pd}^{\mathrm{op}}(S_v) = 1 \le n$ on the right).
+
+\begin{proposition}[Realization package for $\Lambda_k(n, p, i_1, i_0)$]
+Let $k$ be any field, $n \ge 1$, $p : \mathrm{Fin}(t) \to \mathbb{N}$, and $i_1, i_0 \in \mathrm{Fin}(t)$ satisfy $p(v) \le n$ for all $v \in \mathrm{Fin}(t)$, $p(i_1) = n$, and $p(i_0) = n - 1$. Set $Q = \mathcal{Q}(n, p, i_1, i_0)$ and $A = kQ/I = \Lambda_k(n, p, i_1, i_0)$. Then $A$ is finite-dimensional, connected, and split-basic with $t$ simple modules, has exact dimension \eqref{eq:6}, satisfies $\det(C_Q) = 1$ and $\mathrm{gldim}(A) = \mathrm{gldim}(A^{\mathrm{op}}) = n$, and its vertex simple family $S = (S_v)_{v \in \mathrm{Fin}(t)}$ satisfies $\mathrm{pd}_A(S_v) = p(v)$ for every $v \in \mathrm{Fin}(t)$.
+
+\end{proposition}
+
+\begin{proof}
+Since $n \ge 1$, we have $p(i_1) = n \ne n - 1 = p(i_0)$, so $i_1 \ne i_0$ and $\iota : \mathrm{Fin}(2) \to \mathrm{Fin}(t)$ is injective.
+
+\emph{Step 1 (Weak connectedness and path bound).} In $Q$, $\mathrm{core}(0)$ joins $i_1$ and $i_0$, each $\mathrm{pos}(v)$ joins $v \in V_+$ to $\{i_0, i_1\}$, and each $\mathrm{sink}(v)$ joins $v \in V_0$ to $i_1$. Since $\mathrm{Fin}(t) = \{i_0, i_1\} \sqcup V_+ \sqcup V_0$, every vertex is connected to $i_1$, so $Q$ is weakly connected.
+
+Consider any composable non-forbidden pair $(a, b)$ in $Q$:
+
+\begin{itemize}[leftmargin=1.8em]
+\item no arrow starts at $v \in V_0$, so $b$ is never $\mathrm{sink}(v)$;
+\item no arrow ends at $v \in V_+$, so $a$ is never $\mathrm{pos}(v)$;
+\item if $a = \mathrm{core}(j)$ and $b = \mathrm{core}(i)$, then $s(a) = t(b)$ and injectivity of $\iota$ give $j \not\equiv i \pmod{2}$, and $(a, b) \notin R$ forces $j < i$;
+\item if $a = \mathrm{core}(j)$ and $b = \mathrm{pos}(v)$, then $s(a) = t(b)$ gives $j \not\equiv n - p(v) \pmod{2}$, and $(a, b) \notin R$ forces $j < n - p(v)$ (since $j$ and $n - p(v)$ have opposite parity, $j \le n - p(v)$ implies $j < n - p(v)$);
+\item if $a = \mathrm{sink}(v)$, then $a$ must be the leftmost (last-applied) arrow of the path, and $s(a) = i_1$ forces $t(b) = i_1$.
+\end{itemize}
+
+Therefore every admissible path has length at most $n + 2$ (at most one $\mathrm{pos}$ arrow on the right, at most $n$ strictly decreasing $\mathrm{core}$ arrows in the middle, and at most one $\mathrm{sink}$ arrow on the left), so $\mathrm{Adm}(Q)$ is finite. By Proposition 3.2, $A$ is a connected split-basic finite-dimensional $k$-algebra with $t$ simple modules and $\dim_k(A) = |\mathrm{Adm}(Q)|$.
+
+\emph{Step 2 (Exact Fibonacci dimension \eqref{eq:6}).} By the classification of admissible pairs in Step 1, $\mathrm{Adm}(Q)$ partitions disjointly into four families:
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item \emph{Pure core paths and core idempotents:} paths using only $\mathrm{core}$ arrows (including $e_{i_0}$ and $e_{i_1}$), in bijection with $\mathrm{Adm}(\mathcal{F}_n)$, of cardinality $F_{n + 3}$ by \eqref{eq:26}. Also, the subset of these ending at $i_1 = \iota(1)$ has cardinality $F_{n + 1}$ by \eqref{eq:26}.
+\item \emph{Source paths without sink arrow:} for each $v \in V_+$, either the trivial path $e_v$ ($1$ path), or a path $q' \diamond (v; [\mathrm{pos}(v)])$ where $q'$ is a pure core path with arrows in $\{\mathrm{core}(j) : 0 \le j < n - p(v)\}$ and starting vertex $\iota((n - p(v) + 2) \bmod 2)$ (noting that the rightmost core arrow $j$ satisfies $j < n - p(v)$, so all arrows in $q'$ satisfy $j < n - p(v)$). Setting $m_v = n - p(v) \in \{0, \dots, n - 1\}$, such paths $q'$ are in exact bijection with $\{r \in \mathrm{Adm}(\mathcal{F}_{m_v}) : \mathrm{start}(r) = (m_v + 2) \bmod 2\}$, of cardinality $F_{m_v + 2} = F_{n + 2 - p(v)}$ by \eqref{eq:25}. Together with $e_v$, vertex $v \in V_+$ contributes $1 + F_{n + 2 - p(v)}$ paths, and the subset ending at $i_1 = \iota(1)$ has cardinality $|\{r \in \mathrm{Adm}(\mathcal{F}_{m_v}) : \mathrm{start}(r) = (m_v + 2) \bmod 2,\ \mathrm{target}(r) = 1\}| = F_{m_v} = F_{n - p(v)}$: indeed, for $m_v = 0$ the unique path is $e_0$ with target $0 \ne 1$, giving $0 = F_0$; for $m_v \ge 1$, the proof of Lemma 4.2(3) established $(C_{\mathcal{F}_m})_{1, (m + 2) \bmod 2} = F_m$ for every $m \ge 1$.
+\item \emph{Sink idempotents:} $\{e_v : v \in V_0\}$, of cardinality $|V_0|$.
+\item \emph{Paths ending with a sink arrow:} $(i_1; [\mathrm{sink}(u)]) \diamond b$ where $u \in V_0$ and $b$ is any path from family (1) or (2) with $\mathrm{target}(b) = i_1$ (note $e_v$ for $v \in V_+$ has target $v \ne i_1$). The number of such base paths $b$ is $F_{n + 1} + \sum_{v \in V_+} F_{n - p(v)}$, so family (4) has cardinality $|V_0|\bigl(F_{n + 1} + \sum_{v \in V_+} F_{n - p(v)}\bigr)$.
+\end{enumerate}
+
+Summing families (1)--(4) gives \eqref{eq:6}:
+
+\[
+\dim_k(A) = F_{n + 3} + \sum_{v \in V_+} (1 + F_{n + 2 - p(v)}) + |V_0| \Bigl(1 + F_{n + 1} + \sum_{v \in V_+} F_{n - p(v)}\Bigr).
+\]
+
+\emph{Step 3 (Unit Cartan determinant).} Order the vertices of $\mathrm{Fin}(t)$ with $V_0$ first, $\{i_0, i_1\}$ second, and $V_+$ last (reindexing rows and columns simultaneously by the same permutation leaves $\det(C_Q)$ unchanged). For every $u \in V_0$, no arrow starts at $u$, so the only admissible path starting at $u$ is $e_u$; hence $(C_Q)_{w, u} = \delta_{w, u}$. For every $v \in V_+$, no arrow ends at $v$, so the only admissible path ending at $v$ is $e_v$; hence $(C_Q)_{v, w} = \delta_{v, w}$. For $u, w \in \{i_0, i_1\}$, any admissible path starting at $w$ and ending at $u$ uses only core arrows (as no arrow enters $V_+$ and no arrow leaves $V_0$), so the $2 \times 2$ block on $\{i_0, i_1\}$ is precisely $C_{\mathcal{F}_n}$. Thus, in this ordering, $C_Q$ is block lower triangular with diagonal blocks $I_{|V_0|}$, $C_{\mathcal{F}_n}$, and $I_{|V_+|}$, so Lemma 4.2(2) yields $\det(C_Q) = 1 \cdot \det(C_{\mathcal{F}_n}) \cdot 1 = 1$.
+
+\emph{Step 4 (Exact left projective dimensions and left global dimension).} Define $d_E : E \to \mathbb{N}$ by
+
+\[
+d_E(\mathrm{core}(m)) = n - 1 - m, \qquad d_E(\mathrm{pos}(v)) = p(v) - 1, \qquad d_E(\mathrm{sink}(v)) = 0.
+\]
+
+Verify the conditions of Theorem 3.3(4) for $(d_E, p)$:
+
+\begin{itemize}[leftmargin=1.8em]
+\item On relations: if $(\mathrm{core}(j), \mathrm{core}(i)) \in R$, then $i < j$ so $d_E(\mathrm{core}(j)) + 1 \le d_E(\mathrm{core}(i))$; if $(\mathrm{core}(j), \mathrm{pos}(v)) \in R$, then $n - p(v) < j$ (with $1 \le p(v) \le n$), so $d_E(\mathrm{core}(j)) + 1 = n - j \le p(v) - 1 = d_E(\mathrm{pos}(v))$. For sharpness: if $d_E(\mathrm{core}(i)) \ge 1$, then $i + 1 < n$ and $\mathrm{core}(i + 1)$ witnesses $(\mathrm{core}(i + 1), \mathrm{core}(i)) \in R$ with $d_E(\mathrm{core}(i)) = d_E(\mathrm{core}(i + 1)) + 1$; if $d_E(\mathrm{pos}(v)) = p(v) - 1 \ge 1$, then $p(v) \ge 2$, so $j = n - p(v) + 1 \in \{1, \dots, n - 1\}$ satisfies $n - p(v) < j$, $j \not\equiv n - p(v) \pmod{2}$ (hence $(\mathrm{core}(j), \mathrm{pos}(v)) \in R$), and $d_E(\mathrm{core}(j)) + 1 = n - (n - p(v) + 1) = p(v) - 1 = d_E(\mathrm{pos}(v))$; finally $d_E(\mathrm{sink}(v)) = 0$ is never $\ge 1$.
+\item On vertices: for $a = \mathrm{core}(m)$, $d_E(a) + 1 = n - m \le n = p(i_1)$ when $m$ is even ($s(a) = i_1$) and $n - m \le n - 1 = p(i_0)$ when $m$ is odd ($s(a) = i_0$, $m \ge 1$); for $a = \mathrm{pos}(v)$, $s(a) = v$ and $d_E(a) + 1 = p(v)$; for $a = \mathrm{sink}(v)$, $s(a) = i_1$ and $d_E(a) + 1 = 1 \le n = p(i_1)$. For sharpness: $p(i_1) = n \ge 1$ is witnessed by $\mathrm{core}(0)$; if $p(i_0) = n - 1 \ge 1$ (so $n \ge 2$), $p(i_0)$ is witnessed by $\mathrm{core}(1)$; each $v \in V_+$ has $p(v) \ge 1$ witnessed by $\mathrm{pos}(v)$; each $v \in V_0$ has $p(v) = 0$.
+\end{itemize}
+
+Theorem 3.3(4) yields $\mathrm{pd}_A(S_v) = p(v)$ for all $v \in \mathrm{Fin}(t)$, and since $p(v) \le n$ with $p(i_1) = n$, $\mathrm{gldim}(A) = n$.
+
+\emph{Step 5 (Exact right projective dimensions and right global dimension).} Work over $Q^{\mathrm{op}}$, where $s^{\mathrm{op}} = t$, $t^{\mathrm{op}} = s$, and $(b, a) \in R^{\mathrm{op}} \iff (a, b) \in R$. Define $d_E^{\mathrm{op}} : E \to \mathbb{N}$ by $d_E^{\mathrm{op}}(\mathrm{core}(m)) = m$ for all $m \in \mathrm{Fin}(n)$, $d_E^{\mathrm{op}}(\mathrm{pos}(v)) = 0$ for all $v \in V_+$, and $d_E^{\mathrm{op}}(\mathrm{sink}(v)) = 0$ for all $v \in V_0$. Let us verify the relation condition in $Q^{\mathrm{op}}$:
+
+\begin{itemize}[leftmargin=1.8em]
+\item If $(b, \mathrm{core}(j)) \in R^{\mathrm{op}}$, then either $b = \mathrm{core}(i)$ with $i < j$ (giving $d_E^{\mathrm{op}}(b) + 1 = i + 1 \le j = d_E^{\mathrm{op}}(\mathrm{core}(j))$), or $b = \mathrm{pos}(v)$ with $n - p(v) < j$ (giving $0 \le n - p(v) < j$, so $j \ge 1$ and $d_E^{\mathrm{op}}(b) + 1 = 1 \le j = d_E^{\mathrm{op}}(\mathrm{core}(j))$).
+\item Whenever $d_E^{\mathrm{op}}(\mathrm{core}(j)) = j \ge 1$, the arrow $b = \mathrm{core}(j - 1)$ satisfies $(\mathrm{core}(j), \mathrm{core}(j - 1)) \in R$, hence $(b, \mathrm{core}(j)) \in R^{\mathrm{op}}$, with $d_E^{\mathrm{op}}(b) + 1 = j$.
+\item Neither $\mathrm{pos}(v)$ nor $\mathrm{sink}(v)$ has $d_E^{\mathrm{op}} \ge 1$, and neither has any $(b, a) \in R^{\mathrm{op}}$ (since no relation has $\mathrm{pos}(v)$ or $\mathrm{sink}(v)$ as its left factor).
+\end{itemize}
+
+Notice how cleanly every $\mathrm{pos}(v)$ has $d_E^{\mathrm{op}}(\mathrm{pos}(v)) = 0$ without disturbing $d_E^{\mathrm{op}}(\mathrm{core}(j)) = j$ at all. Now define $p^{\mathrm{op}} : \mathrm{Fin}(t) \to \mathbb{N}$ by
+
+\begin{equation}\label{eq:27}
+p^{\mathrm{op}}(w) = \max\bigl(\{0\} \cup \{d_E^{\mathrm{op}}(a) + 1 : a \in E,\ t(a) = w\}\bigr).
+\end{equation}
+
+Explicitly:
+
+\begin{itemize}[leftmargin=1.8em]
+\item for $w = \iota((n - 1) \bmod 2)$, the arrow $\mathrm{core}(n - 1)$ has $t(\mathrm{core}(n - 1)) = \iota((n + 1) \bmod 2) = \iota((n - 1) \bmod 2)$ and $d_E^{\mathrm{op}}(\mathrm{core}(n - 1)) + 1 = n$, while every arrow has $d_E^{\mathrm{op}}(a) + 1 \le n$, so $p^{\mathrm{op}}(\iota((n - 1) \bmod 2)) = n$;
+\item for $w = \iota(n \bmod 2)$: if $n \ge 2$, then $\mathrm{core}(n - 2)$ achieves $d_E^{\mathrm{op}} + 1 = n - 1$, every $\mathrm{core}(m)$ with $t(\mathrm{core}(m)) = w$ satisfies $m \le n - 2$ (so $m + 1 \le n - 1$), and any $\mathrm{pos}(v)$ with $t(\mathrm{pos}(v)) = w$ has $d_E^{\mathrm{op}} + 1 = 1 \le n - 1$, giving $p^{\mathrm{op}}(\iota(n \bmod 2)) = n - 1$; if $n = 1$, then $w = \iota(1) = i_1$, no core arrow ends at $i_1$ (as $t(\mathrm{core}(0)) = i_0$), and any $\mathrm{pos}(v)$ has $p(v) = 1$ so $t(\mathrm{pos}(v)) = \iota((1 - 1 + 2) \bmod 2) = i_0 \ne i_1$, hence no arrow ends at $i_1$ and $p^{\mathrm{op}}(i_1) = 0 = n - 1$;
+\item for $w \in V_+$, no arrow ends at $w$, so $p^{\mathrm{op}}(w) = 0$;
+\item for $w \in V_0$, the unique arrow ending at $w$ is $\mathrm{sink}(w)$, so $p^{\mathrm{op}}(w) = 1 \le n$.
+\end{itemize}
+
+By Theorem 3.3(4) and Proposition 3.2(2), the right vertex simples satisfy $\mathrm{pd}_{A^{\mathrm{op}}}(S_w^{\mathrm{op}}) = p^{\mathrm{op}}(w)$ for all $w \in \mathrm{Fin}(t)$, and $\mathrm{gldim}(A^{\mathrm{op}}) = \max_w p^{\mathrm{op}}(w) = n$. Observe for use in Section 6 that
+
+\begin{equation}\label{eq:28}
+\phi(A^{\mathrm{op}}) = \sum_{w \in \mathrm{Fin}(t)} p^{\mathrm{op}}(w) = n + (n - 1) + 0 + |V_0| = 2 n - 1 + |V_0|.
+\end{equation}
+
+This completes the proof of Proposition 5.2.
+\end{proof}
+
+\subsection{Proof of Theorem B}
+
+\begin{proof}[Proof of Theorem~B]
+(1) Fix a field $k$, an integer $n \ge 1$, and a tuple $p : \mathrm{Fin}(t) \to \mathbb{N}$. If (a) holds, choose $i_1, i_0 \in \mathrm{Fin}(t)$ with $p(i_1) = n$ and $p(i_0) = n - 1$; Proposition 5.2 produces $Q = \mathcal{Q}(n, p, i_1, i_0)$ satisfying every clause of (b) (and (2) holds with exact dimension \eqref{eq:6}). Clearly (b) implies (c), and (c) implies (d) because every finite-dimensional $k$-algebra has finite $k$-dimension as a left module over itself and therefore satisfies the descending chain condition on left ideals (being a sublattice of its $k$-subspaces), so it is left Artinian. Finally, (d) implies (a) by Theorem~A(1).
+
+(3) Fix $n \ge 1$ and $t \ge 2$. By definition, $\mathcal{S}_k^{\mathrm{cb}}(n, t) \subseteq \mathcal{S}_k(n, t)$. If $s \in \mathcal{S}_k(n, t)$, then $s = \sum_i p(i)$ for a finite-dimensional (hence left Artinian) $k$-algebra of global dimension $n$ with simple projective-dimension tuple $p : \mathrm{Fin}(t) \to \mathbb{N}$, so Theorem~A(1) and Theorem~A(2) give $2 n - 1 \le s \le n t - 1$.
+
+Conversely, let $s \in \mathbb{N}$ satisfy $2 n - 1 \le s \le n t - 1$, and write $m = s - (2 n - 1)$, so $0 \le m \le n(t - 2)$. Define $p : \mathrm{Fin}(t) \to \mathbb{N}$ by $p(0) = n - 1$, $p(1) = n$, and the greedy truncation
+
+\[
+p(r + 2) = \min(n,\ m - n r) \qquad (0 \le r < t - 2),
+\]
+
+with truncated subtraction in $\mathbb{N}$ ($m - n r = 0$ when $m \le n r$). Explicitly, letting $q = \lfloor m / n \rfloor$ and $\rho = m \bmod n \in \{0, \dots, n - 1\}$, we have $p(r + 2) = n$ for $0 \le r < q$, $p(q + 2) = \rho$ (when $q < t - 2$), and $p(r + 2) = 0$ for $q + 1 \le r < t - 2$. By induction on $t - 2$, since $m \le n(t - 2)$, we have $\sum_{r = 0}^{t - 3} p(r + 2) = m$. Moreover $p(i) \le n$ for all $i \in \mathrm{Fin}(t)$, $p(1) = n$, and $p(0) = n - 1$, so $p$ is $n$-admissible with $\sum_{i \in \mathrm{Fin}(t)} p(i) = (2 n - 1) + m = s$. Applying Proposition 5.2 with $i_1 = 1$ and $i_0 = 0$ shows $s \in \mathcal{S}_k^{\mathrm{cb}}(n, t)$. This establishes \eqref{eq:7}, and since $n \ge 1$ and $t \ge 2$ imply $2 n - 1 \le 2 n - 1 \le n t - 1$, the integer interval $[2 n - 1, n t - 1]$ is nonempty with greatest element $n t - 1$ and least element $2 n - 1$, yielding \eqref{eq:8}.
+\end{proof}
+
+\section{Opposite-Algebra Extremal Duality and Simultaneous Bi-Maximal Realization}
+
+\subsection{Opposite-algebra extremal duality}
+
+\begin{proof}[Proof of Theorem~C(1)]
+Fix a field $k$, $n \ge 1$, and $t \ge 2$. Define $p^{\max}_{n, t} : \mathrm{Fin}(t) \to \mathbb{N}$ by $p^{\max}_{n, t}(0) = n - 1$ and $p^{\max}_{n, t}(i) = n$ for $1 \le i < t$. With $i_1 = 1$ and $i_0 = 0$, every $v \in \mathrm{Fin}(t) \setminus \{0, 1\}$ has $p^{\max}_{n, t}(v) = n \ge 1$, so $|V_+| = t - 2$ and $V_0 = \emptyset$. Let $Q = \mathcal{Q}(n, p^{\max}_{n, t}, 1, 0)$ and $A = kQ/I$. By Proposition 5.2, $A$ is connected, split-basic with $t$ simple modules, and finite-dimensional with $\det(C_Q) = 1$, $\mathrm{gldim}(A) = \mathrm{gldim}(A^{\mathrm{op}}) = n$, and
+
+\[
+\phi(A) = (n - 1) + n(t - 1) = n t - 1.
+\]
+
+Evaluating the dimension formula \eqref{eq:6} with $V_0 = \emptyset$ and $p(v) = n$ for all $v \in V_+$ (using $F_2 = 1$) gives
+
+\[
+\dim_k(A) = F_{n + 3} + \sum_{v \in V_+} (1 + F_2) = F_{n + 3} + 2(t - 2),
+\]
+
+and evaluating \eqref{eq:28} with $|V_0| = 0$ yields $\phi(A^{\mathrm{op}}) = 2 n - 1$. Passing to $Q^{\mathrm{op}}$ (so $kQ^{\mathrm{op}}/I^{\mathrm{op}} \cong A^{\mathrm{op}}$) preserves dimension, connectedness, split-basicness, $\det(C_{Q^{\mathrm{op}}}) = \det(C_Q^{\mathsf{T}}) = 1$, and both global dimensions while interchanging the two sums to $(2 n - 1, n t - 1)$.
+\end{proof}
+
+\subsection{Simultaneous bi-maximal bridge algebras}
+
+To realize $(\phi(B), \phi(B^{\mathrm{op}})) = (n t - 1, n t - 1)$ simultaneously on a single connected algebra, note first that for $n = 1$ the hereditary linear quiver $0 \to 1 \to \dots \to t - 1$ has left projective dimensions $(1, 1, \dots, 1, 0)$ and right projective dimensions $(0, 1, \dots, 1, 1)$, both summing to $t - 1$ in dimension $t(t + 1)/2$. (No smaller dimension works for a connected hereditary quiver when $n = 1$, because every vertex except $t - 1$ must have an outgoing arrow and every vertex except $0$ an incoming arrow, and achieving sum $t - 1$ on both sides forces a single source $0$ and a single sink $t - 1$, where the linear quiver $0 \to 1 \to \dots \to t - 1$ without relations has $\sum_{0 \le i \le j < t} 1 = t(t + 1)/2$ paths; adding a zero relation would raise the global dimension to at least $2$.)
+
+By contrast, as soon as $n \ge 2$, the dimension switches from quadratic to \emph{linear} in $t$: we obtain $(\phi(B), \phi(B^{\mathrm{op}})) = (n t - 1, n t - 1)$ in dimension just $F_{n + 3} + 4(t - 2)$ by turning each extra vertex $v + 2$ ($0 \le v < t - 2$) into a short two-step bridge $(n \bmod 2) \xrightarrow{\mathrm{in}(v)} (v + 2) \xrightarrow{\mathrm{out}(v)} 0$ across the Fibonacci core $\mathcal{F}_n$.
+
+\begin{definition}
+For $t \ge 2$, let $\mathcal{L}_t$ be the linear quadratic-monomial quiver on $\mathrm{Fin}(t)$ with arrow set $\mathrm{Fin}(t - 1)$, $s(i) = i$, $t(i) = i + 1$, and $R_{\mathcal{L}_t} = \emptyset$.
+
+For $n \ge 2$ and $t \ge 2$, define the \emph{bi-maximal bridge quiver} $\mathcal{B}_{n, t}$ on $\mathrm{Fin}(t)$ with arrow set
+
+\[
+E_{n, t} = \{\mathrm{core}(m) : m \in \mathrm{Fin}(n)\} \sqcup \{\mathrm{out}(v),\, \mathrm{in}(v) : v \in \mathrm{Fin}(t - 2)\},
+\]
+
+sources and targets
+
+\[
+s(\mathrm{core}(m)) = (m + 1) \bmod 2, \qquad t(\mathrm{core}(m)) = (m + 2) \bmod 2,
+\]
+
+\[
+s(\mathrm{out}(v)) = v + 2, \quad t(\mathrm{out}(v)) = 0, \qquad s(\mathrm{in}(v)) = n \bmod 2, \quad t(\mathrm{in}(v)) = v + 2,
+\]
+
+and forbidden length-two relations:
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item $(\mathrm{core}(j), \mathrm{core}(i)) \in R \iff i < j \text{ and } j \not\equiv i \pmod{2}$;
+\item $(\mathrm{core}(j), \mathrm{out}(v)) \in R \iff (j + 1) \bmod 2 = 0$ (every core arrow leaving vertex $0$, that is, every odd-indexed core arrow, kills $\mathrm{out}(v)$);
+\item $(\mathrm{in}(u), \mathrm{out}(v)) \in R \iff n \bmod 2 = 0$ (when $n$ is even, $\mathrm{in}(u)$ leaves vertex $0 = t(\mathrm{out}(v))$ and kills $\mathrm{out}(v)$);
+\item $(\mathrm{in}(u), \mathrm{core}(i)) \in R \iff (i + 2) \bmod 2 = n \bmod 2$ (every core arrow entering vertex $n \bmod 2$ is killed by $\mathrm{in}(u)$);
+\item no other pair lies in $R$.
+\end{enumerate}
+
+\end{definition}
+
+In particular, $(\mathrm{out}(v), \mathrm{in}(v)) \notin R$ (while $\mathrm{out}(v)$ and $\mathrm{in}(u)$ for $u \ne v$ are not composable since $s(\mathrm{out}(v)) = v + 2 \ne u + 2 = t(\mathrm{in}(u))$). Each relation in (1)--(4) satisfies $s(a) = t(b)$ by construction.
+
+\begin{proof}[Proof of Theorem~C(2)]
+Fix a field $k$, $n \ge 1$, and $t \ge 2$.
+
+\emph{Case 1 ($n = 1$).} Put $Q = \mathcal{L}_t$ and $B = kQ/I$. Along any admissible path $[a_1, \dots, a_\ell]$ of $\mathcal{L}_t$, composability $a_r = a_{r + 1} + 1$ shows that an admissible path is uniquely determined by an ordered pair $(u, w) \in \mathrm{Fin}(t)^2$ with $u \le w$ ($\mathrm{start} = u$, $\mathrm{target} = w$, length $w - u \le t - 1$). Thus $\mathrm{Adm}(\mathcal{L}_t)$ is finite of size $\sum_{w = 0}^{t - 1} (w + 1) = t(t + 1)/2 = b(1, t)$, $\mathcal{L}_t$ is weakly connected, and the Cartan matrix $(C_{\mathcal{L}_t})_{w, u}$ equals $1$ for $u \le w$ and $0$ for $u > w$, which is unit lower triangular with $\det(C_{\mathcal{L}_t}) = 1$. Since $R_{\mathcal{L}_t} = \emptyset$, Theorem 3.3(4) with $d_E \equiv 0$ gives left simple projective dimensions $p(u) = 1$ for $0 \le u < t - 1$ and $p(t - 1) = 0$ (summing to $t - 1$, with $\mathrm{gldim}(B) = 1$), and over $\mathcal{L}_t^{\mathrm{op}}$ gives right simple projective dimensions $p^{\mathrm{op}}(0) = 0$ and $p^{\mathrm{op}}(w) = 1$ for $1 \le w < t$ (summing to $t - 1$, with $\mathrm{gldim}(B^{\mathrm{op}}) = 1$). Proposition 3.2 provides connectedness and split-basicness.
+
+\emph{Case 2 ($n \ge 2$).} Put $Q = \mathcal{B}_{n, t}$ and $B = kQ/I$. Since $\mathrm{core}(0)$ connects $0$ and $1$ and $\mathrm{out}(v)$ connects $v + 2$ to $0$, $Q$ is weakly connected.
+
+\emph{Admissible-path classification and dimension.} Inspect every composable pair $(a, b)$ with $(a, b) \notin R$:
+
+\begin{itemize}[leftmargin=1.8em]
+\item If $b = \mathrm{out}(v)$, then $t(b) = 0$; every arrow $a$ with $s(a) = 0$ is either $\mathrm{core}(j)$ with $(j + 1) \bmod 2 = 0$ (forbidden by (2)) or, when $n$ is even, $\mathrm{in}(u)$ (forbidden by (3)). Hence \emph{no} arrow can follow $\mathrm{out}(v)$ on the left.
+\item If $a = \mathrm{in}(u)$, then $s(a) = n \bmod 2$; every arrow $b$ with $t(b) = n \bmod 2$ is either $\mathrm{core}(i)$ with $(i + 2) \bmod 2 = n \bmod 2$ (forbidden by (4)) or, when $n$ is even, $\mathrm{out}(v)$ (forbidden by (3)). Hence \emph{no} arrow can precede $\mathrm{in}(u)$ on the right.
+\item If $b = \mathrm{in}(u)$, then $t(b) = u + 2$, and the unique arrow starting at $u + 2$ is $a = \mathrm{out}(u)$, which satisfies $(\mathrm{out}(u), \mathrm{in}(u)) \notin R$ and cannot be extended further on either side.
+\item If $a = \mathrm{out}(v)$, then $s(a) = v + 2$, and the unique arrow ending at $v + 2$ is $b = \mathrm{in}(v)$.
+\end{itemize}
+
+Consequently, $\mathrm{Adm}(\mathcal{B}_{n, t})$ is the disjoint union of $\mathrm{Adm}(\mathcal{F}_n)$ (of size $F_{n + 3}$) and, for each $v \in \mathrm{Fin}(t - 2)$, the \emph{four} paths
+
+\begin{equation}\label{eq:29}
+e_{v + 2}, \quad (v + 2; [\mathrm{out}(v)]), \quad (n \bmod 2; [\mathrm{in}(v)]), \quad (n \bmod 2; [\mathrm{out}(v), \mathrm{in}(v)]).
+\end{equation}
+
+Thus $\mathrm{Adm}(\mathcal{B}_{n, t})$ is finite (path bound $\max(n, 2) = n$) and $\dim_k(B) = F_{n + 3} + 4(t - 2) = b(n, t)$.
+
+\emph{Unit Cartan determinant.} Write $m = t - 2$ and let $C = C_{\mathcal{B}_{n, t}} \in M_t(\mathbb{Z})$. By \eqref{eq:29}, for all $u, v \in \mathrm{Fin}(m)$ and $c_1, c_2 \in \{0, 1\}$:
+
+\begin{itemize}[leftmargin=1.8em]
+\item $C_{u + 2, v + 2} = \delta_{u, v}$ (only $e_{v + 2}$ goes $v + 2 \to v + 2$);
+\item $C_{c_1, v + 2} = \delta_{c_1, 0}$ (only $\mathrm{out}(v)$ goes $v + 2 \to 0$);
+\item $C_{u + 2, c_2} = \delta_{c_2, n \bmod 2}$ (only $\mathrm{in}(u)$ goes $(n \bmod 2) \to u + 2$);
+\item $C_{c_1, c_2} = (C_{\mathcal{F}_n})_{c_1, c_2} + m \cdot \delta_{c_1, 0} \delta_{c_2, n \bmod 2}$ (the core paths plus the $m$ bridge paths $\mathrm{out}(v) \diamond \mathrm{in}(v)$ going $(n \bmod 2) \to 0$).
+\end{itemize}
+
+In $(2 + m) \times (2 + m)$ block form $C = \begin{pmatrix} C_{\mathcal{F}_n} + X Y & X \\ Y & I_m \end{pmatrix}$, where $X \in M_{2, m}(\mathbb{Z})$ has every column equal to $(1, 0)^{\mathsf{T}}$ and $Y \in M_{m, 2}(\mathbb{Z})$ has every row equal to $(\delta_{0, n \bmod 2}, \delta_{1, n \bmod 2})$ (so $(X Y)_{c_1, c_2} = m \delta_{c_1, 0} \delta_{c_2, n \bmod 2}$), right multiplication by the unit upper-triangular matrix $\begin{pmatrix} I_2 & 0 \\ -Y & I_m \end{pmatrix}$ yields $\begin{pmatrix} C_{\mathcal{F}_n} & X \\ 0 & I_m \end{pmatrix}$, which is block upper triangular of determinant $\det(C_{\mathcal{F}_n}) \cdot \det(I_m) = 1 \cdot 1 = 1$ by Lemma 4.2(2). Hence $\det(C_{\mathcal{B}_{n, t}}) = 1$.
+
+\emph{Exact left projective dimensions.} Define $d_E : E_{n, t} \to \mathbb{N}$ and $p : \mathrm{Fin}(t) \to \mathbb{N}$ by
+
+\[
+d_E(\mathrm{core}(m)) = n - 1 - m, \quad d_E(\mathrm{out}(v)) = n - 1, \quad d_E(\mathrm{in}(v)) = 0,
+\]
+
+\[
+p(0) = n - 1, \qquad p(w) = n \quad (1 \le w < t).
+\]
+
+Check Theorem 3.3(4), using $n \ge 2$:
+
+\begin{itemize}[leftmargin=1.8em]
+\item Relations: $(\mathrm{core}(j), \mathrm{core}(i)) \in R$ gives $i < j$, so $n - j \le n - 1 - i$; $(\mathrm{core}(j), \mathrm{out}(v)) \in R$ forces $(j + 1) \bmod 2 = 0$, so $j \ge 1$ and $d_E(\mathrm{core}(j)) + 1 = n - j \le n - 1 = d_E(\mathrm{out}(v))$; $(\mathrm{in}(u), \mathrm{out}(v)) \in R$ has $d_E(\mathrm{in}(u)) + 1 = 1 \le n - 1 = d_E(\mathrm{out}(v))$ since $n \ge 2$; $(\mathrm{in}(u), \mathrm{core}(i)) \in R$ forces $(i + 2) \bmod 2 = n \bmod 2$, so $i \equiv n \pmod{2}$ and therefore $i \le n - 2$ (as $i < n$), giving $d_E(\mathrm{in}(u)) + 1 = 1 \le n - 1 - i = d_E(\mathrm{core}(i))$.
+\item Relation witnesses: if $d_E(\mathrm{core}(i)) \ge 1$, then $i + 1 < n$ and $\mathrm{core}(i + 1)$ gives $d_E(\mathrm{core}(i + 1)) + 1 = d_E(\mathrm{core}(i))$; for $\mathrm{out}(v)$, $d_E(\mathrm{out}(v)) = n - 1 \ge 1$, and $\mathrm{core}(1) \in E_{n, t}$ (existing because $n \ge 2$) satisfies $(1 + 1) \bmod 2 = 0$ (so $(\mathrm{core}(1), \mathrm{out}(v)) \in R$) and $d_E(\mathrm{core}(1)) + 1 = n - 1$; and $d_E(\mathrm{in}(v)) = 0$.
+\item Vertices: $\mathrm{core}(m)$ gives $n - m \le n = p(1)$ for even $m$ and $n - m \le n - 1 = p(0)$ for odd $m \ge 1$; $\mathrm{out}(v)$ has $s = v + 2$ and $d_E + 1 = n = p(v + 2)$; $\mathrm{in}(v)$ has $s = n \bmod 2$ and $d_E + 1 = 1 \le n - 1 \le p(n \bmod 2)$ since $n \ge 2$. Vertex witnesses are $\mathrm{core}(1)$ at $0$ ($p(0) = n - 1 \ge 1$), $\mathrm{core}(0)$ at $1$ ($p(1) = n$), and $\mathrm{out}(v)$ at $v + 2$ ($p(v + 2) = n$).
+\end{itemize}
+
+Thus $\mathrm{pd}_B(S_w) = p(w)$ for all $w \in \mathrm{Fin}(t)$, $\mathrm{gldim}(B) = n$, and $\phi(B) = (n - 1) + n(t - 1) = n t - 1$.
+
+\emph{Exact right projective dimensions.} Over $\mathcal{B}_{n, t}^{\mathrm{op}}$, define $d_E^{\mathrm{op}} : E_{n, t} \to \mathbb{N}$ and $p^{\mathrm{op}} : \mathrm{Fin}(t) \to \mathbb{N}$ by
+
+\[
+d_E^{\mathrm{op}}(\mathrm{core}(m)) = m, \quad d_E^{\mathrm{op}}(\mathrm{out}(v)) = 0, \quad d_E^{\mathrm{op}}(\mathrm{in}(v)) = n - 1,
+\]
+
+\[
+p^{\mathrm{op}}(n \bmod 2) = n - 1, \qquad p^{\mathrm{op}}(w) = n \quad (w \in \mathrm{Fin}(t) \setminus \{n \bmod 2\}).
+\]
+
+Check Theorem 3.3(4) for $\mathcal{B}_{n, t}^{\mathrm{op}}$, again using $n \ge 2$:
+
+\begin{itemize}[leftmargin=1.8em]
+\item Relations $(b, a) \in R^{\mathrm{op}}$ (meaning $(a, b) \in R$): $(\mathrm{core}(i), \mathrm{core}(j))$ has $i + 1 \le j$; $(\mathrm{out}(v), \mathrm{core}(j))$ has $j$ odd so $j \ge 1 = d_E^{\mathrm{op}}(\mathrm{out}(v)) + 1$; $(\mathrm{out}(v), \mathrm{in}(u))$ has $1 \le n - 1 = d_E^{\mathrm{op}}(\mathrm{in}(u))$; $(\mathrm{core}(i), \mathrm{in}(u))$ has $i \equiv n \pmod{2}$ with $i < n$, so $i \le n - 2$ and $i + 1 \le n - 1 = d_E^{\mathrm{op}}(\mathrm{in}(u))$.
+\item Relation witnesses: for $\mathrm{core}(j)$ with $j \ge 1$, take $\mathrm{core}(j - 1)$; for $\mathrm{in}(u)$ ($d_E^{\mathrm{op}} = n - 1 \ge 1$), take $\mathrm{core}(n - 2) \in E_{n, t}$ (since $n \ge 2$), which satisfies $((n - 2) + 2) \bmod 2 = n \bmod 2$ (so $(\mathrm{in}(u), \mathrm{core}(n - 2)) \in R$) and $d_E^{\mathrm{op}}(\mathrm{core}(n - 2)) + 1 = n - 1$; and $d_E^{\mathrm{op}}(\mathrm{out}(v)) = 0$.
+\item Vertices ($s^{\mathrm{op}} = t$): $\mathrm{core}(m)$ ends at $m \bmod 2$ with $m + 1 \le n$, and if $m \bmod 2 = n \bmod 2$ then $m \le n - 2$ so $m + 1 \le n - 1$; $\mathrm{out}(v)$ ends at $0$ with $d_E^{\mathrm{op}} + 1 = 1 \le n - 1 \le p^{\mathrm{op}}(0)$; $\mathrm{in}(v)$ ends at $v + 2 \notin \{0, 1\}$ with $d_E^{\mathrm{op}} + 1 = n = p^{\mathrm{op}}(v + 2)$. Vertex witnesses are $\mathrm{core}(n - 2)$ at $n \bmod 2$ ($p^{\mathrm{op}} = n - 1 \ge 1$), $\mathrm{core}(n - 1)$ at $(n - 1) \bmod 2$ ($p^{\mathrm{op}} = n$), and $\mathrm{in}(v)$ at $v + 2$ ($p^{\mathrm{op}} = n$).
+\end{itemize}
+
+By Theorem 3.3(4) and Proposition 3.2(2), $\mathrm{gldim}(B^{\mathrm{op}}) = n$ and $\phi(B^{\mathrm{op}}) = (n - 1) + n(t - 1) = n t - 1$.
+\end{proof}
+
+\section{The Sharp Three-Regime Connected Two-Sided Law}
+
+\subsection{Universal connected lower bound without basicness or splitness}
+
+Throughout Section 7.1, let $k$ be an arbitrary field and $A$ a connected finite-dimensional $k$-algebra with $\mathrm{gldim}(A) = \mathrm{gldim}(A^{\mathrm{op}}) = n \ge 1$. We assume \emph{neither} that $k$ is algebraically closed \emph{nor} that $A$ is basic or split: simple modules may have arbitrary finite-dimensional division endomorphism rings $D_i = \mathrm{End}_A(S_i)$ over $k$, and $A / J(A) \cong \prod_{i = 1}^t M_{m_i}(D_i)$ may have arbitrary matrix sizes $m_i \ge 1$. Let $S = (S_i)_{i \in \mathrm{Fin}(t)}$ and $S' = (S'_j)_{j \in \mathrm{Fin}(t')}$ be complete irredundant simple families of left $A$-modules and left $A^{\mathrm{op}}$-modules, with simple projective-dimension tuples $p : \mathrm{Fin}(t) \to \mathbb{N}$ and $p' : \mathrm{Fin}(t') \to \mathbb{N}$. Note that every simple left $A$-module (respectively $A^{\mathrm{op}}$-module) is cyclic, hence finite-dimensional over $k$ with compatible $k$-vector-space structure via the algebra map $k \to Z(A)$.
+
+\begin{lemma}[Standard $k$-linear duality and simple-injective correspondence]
+For every finite-dimensional left $A$-module $M$, the dual space $D(M) = \mathrm{Hom}_k(M, k)$ carries a left $A^{\mathrm{op}}$-module structure $(\mathrm{op}(a) \cdot \varphi)(x) = \varphi(a x)$ making $D$ a contravariant exact functor between finite-dimensional left $A$-modules and finite-dimensional left $A^{\mathrm{op}}$-modules, with canonical bidual isomorphism $\mathrm{ev}_M : M \overset{\sim}{\to} D(D(M))$ (identifying $(A^{\mathrm{op}})^{\mathrm{op}} \cong A$). Consequently:
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item $D$ preserves simplicity and reflects/preserves isomorphism classes, inducing a bijection $\sigma : \mathrm{Fin}(t) \overset{\sim}{\to} \mathrm{Fin}(t')$ such that $D(S_i) \cong S'_{\sigma(i)}$ for every $i \in \mathrm{Fin}(t)$; in particular $t = t'$.
+\item If $D(S_w)$ is a projective left $A^{\mathrm{op}}$-module (equivalently $p'(\sigma(w)) = 0$), then $S_w$ is injective among finite-dimensional left $A$-modules: for every finite-dimensional left $A$-module $M$, submodule $N \subseteq M$, and $A$-linear map $g : N \to S_w$, there exists an $A$-linear map $\widetilde{g} : M \to S_w$ with $\widetilde{g}|_N = g$.
+\end{enumerate}
+
+\end{lemma}
+
+\begin{proof}
+For any $A$-linear map $f : N \to M$, $D(f) : D(M) \to D(N)$ is $A^{\mathrm{op}}$-linear, and if $f$ is injective then $D(f)$ is surjective (extending linear functionals across a $k$-subspace complement of $f(N)$ in $M$). Because $\dim_k D(M) = \dim_k M < \infty$ and $\mathrm{ev}_M(x)(\varphi) = \varphi(x)$ is $A$-linear and injective (via the standard vector-space bidual embedding), $\mathrm{ev}_M$ is an isomorphism.
+
+(1) If $M$ is a simple left $A$-module, then $D(M) \ne 0$ (as $\dim_k D(M) = \dim_k M \ge 1$). Given any nonzero $A^{\mathrm{op}}$-submodule $W \subseteq D(M)$, restrict the bidual functionals to obtain the $A$-linear surjection $r : D(D(M)) \to D(W)$; since $D(D(M)) \cong M$ is simple and $D(W) \ne 0$, $r$ is an isomorphism, so $\dim_k W = \dim_k D(W) = \dim_k M = \dim_k D(M)$ and therefore $W = D(M)$. Thus $D(M)$ is simple. Similarly, if $D(S_{i_1}) \cong D(S_{i_2})$, applying $D$ again gives $S_{i_1} \cong D(D(S_{i_1})) \cong D(D(S_{i_2})) \cong S_{i_2}$, so $i_1 = i_2$. Mapping each $i \in \mathrm{Fin}(t)$ to the unique $\sigma(i) \in \mathrm{Fin}(t')$ with $D(S_i) \cong S'_{\sigma(i)}$ is injective, and applying the dual construction to $S'_j$ yields an injection $\mathrm{Fin}(t') \to \mathrm{Fin}(t)$; hence $t = t'$ and $\sigma$ is a bijection.
+
+(2) Given an inclusion $\iota : N \hookrightarrow M$ and $g : N \to S_w$ with $D(S_w)$ projective, $D(\iota) : D(M) \to D(N)$ is a surjective $A^{\mathrm{op}}$-linear map, so projectivity lifts $D(g) : D(S_w) \to D(N)$ to an $A^{\mathrm{op}}$-linear map $h : D(S_w) \to D(M)$ with $D(\iota) \circ h = D(g)$. Dualizing again and conjugating by the bidual isomorphisms sets $\widetilde{g} = \mathrm{ev}_{S_w}^{-1} \circ D(h) \circ \mathrm{ev}_M : M \to S_w$; for every $x \in N$ and $\varphi \in D(S_w)$, $\varphi(\widetilde{g}(\iota(x))) = (h(\varphi))(\iota(x)) = (D(\iota)(h(\varphi)))(x) = (D(g)(\varphi))(x) = \varphi(g(x))$, so $\widetilde{g}(\iota(x)) = g(x)$.
+\end{proof}
+
+\begin{lemma}[Indecomposable projective covers and normalized Hom-multiplicities]
+Let $A$ be a finite-dimensional $k$-algebra with Jacobson radical $J = J(A)$ and complete irredundant simple family $(S_i)_{i \in \mathrm{Fin}(t)}$.
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item (Indecomposable projective representatives.) For each $i \in \mathrm{Fin}(t)$, there exists a finite-dimensional indecomposable projective left $A$-module $P_i$ with $P_i / J P_i \cong S_i$, unique up to $A$-module isomorphism. Every finite-dimensional projective left $A$-module $P$ decomposes as a finite direct sum $P \cong \bigoplus_{\alpha = 1}^r F_\alpha$ with each $F_\alpha \cong P_{\tau(\alpha)}$ for a unique $\tau(\alpha) \in \mathrm{Fin}(t)$; for $P = A$, every $i \in \mathrm{Fin}(t)$ appears at least once in the image of $\tau$. Furthermore, $S_i$ is projective ($p(i) = 0$) if and only if $J P_i = 0$.
+\item (Exact normalized multiplicity.) For every $i \in \mathrm{Fin}(t)$ and finite-dimensional left $A$-module $M$, put $h_i(M) = \dim_k \mathrm{Hom}_A(P_i, M)$ and $d_i = h_i(S_i) \ge 1$. For every $j \in \mathrm{Fin}(t)$, $h_i(S_j) = d_i \delta_{i, j}$. The functional $\nu_i(M) = h_i(M) / d_i \in \mathbb{N}$ satisfies $h_i(M) = d_i \nu_i(M)$, is additive on short exact sequences $0 \to K \to M \to Q \to 0$ (meaning $\nu_i(M) = \nu_i(K) + \nu_i(Q)$), counts the exact multiplicity of $S_i$ among the composition factors of $M$ (with $\nu_i(S_j) = \delta_{i, j}$ and $\nu_i(P_j) = \delta_{i, j} + \nu_i(J P_j)$), and vanishes if and only if $\mathrm{Hom}_A(P_i, M) = 0$.
+\item (Grothendieck expansion.) For every finite-dimensional left $A$-module $M$ of finite projective dimension $\mathrm{pd}_A(M) \le m$, there exist integers $c_0, \dots, c_{t - 1} \in \mathbb{Z}$ such that
+\begin{equation}\label{eq:30}
+\nu_i(M) = \sum_{j \in \mathrm{Fin}(t)} c_j \, \nu_i(P_j) \qquad \text{for all } i \in \mathrm{Fin}(t).
+\end{equation}
+
+\item (Radical bound on simple projective dimension.) If $i \in \mathrm{Fin}(t)$ and $d \in \mathbb{N}$ satisfy $p(j) \le d$ for every $j \in \mathrm{Fin}(t)$ with $\nu_j(J P_i) > 0$, then $p(i) \le d + 1$.
+\end{enumerate}
+
+\end{lemma}
+
+\begin{proof}
+(1) By strong induction on $\dim_k P$, every finite-dimensional projective left $A$-module $P$ is a finite direct sum of indecomposable projective left $A$-modules (since direct summands of projectives are projective). Let $Q$ be any indecomposable finite-dimensional projective left $A$-module. By Fitting's lemma \cite[Theorem~19.16]{Lam01}, every endomorphism $f \in \mathrm{End}_A(Q)$ is either bijective or nilpotent: since $\dim_k Q < \infty$, the chains $\ker(f^r)$ and $\mathrm{im}(f^r)$ stabilize at some $r \ge 1$ with $Q = \ker(f^r) \oplus \mathrm{im}(f^r)$, so indecomposability gives $\mathrm{im}(f^r) = 0$ ($f$ nilpotent) or $\ker(f^r) = 0$ ($f$ bijective). Next, $J Q \subsetneq Q$ by Nakayama's lemma (since $J$ is nilpotent and $Q \ne 0$), so $Q / J Q$ is a nonzero semisimple left $A$-module. Choose a simple summand $T$ of $Q / J Q$ with projection $\pi : Q / J Q \to T$ and section $\sigma : T \to Q / J Q$ ($\pi \circ \sigma = \mathrm{id}_T$), and let $q : Q \to Q / J Q$ be the canonical quotient. By projectivity of $Q$, the map $\sigma \circ \pi \circ q : Q \to Q / J Q$ lifts along $q$ to an endomorphism $f \in \mathrm{End}_A(Q)$ with $q \circ f = \sigma \circ \pi \circ q$. Because $\pi \circ q$ is surjective onto $T \ne 0$ and $(\pi \circ q) \circ f^r = \pi \circ q$ for all $r \ge 1$, $f$ cannot be nilpotent, hence $f$ is bijective. Therefore $q \circ f$ is surjective, which forces $\sigma$ to be surjective and $Q / J Q \cong T \cong S_i$ for a unique $i \in \mathrm{Fin}(t)$.
+
+If $Q$ and $Q'$ are projective with $Q / J Q \cong Q' / J Q'$ via $\bar{\alpha}$, lift $\bar{\alpha}$ to $\alpha : Q \to Q'$ and $\bar{\alpha}^{-1}$ to $\beta : Q' \to Q$. Then $\mathrm{im}(\alpha) + J Q' = Q'$, so Nakayama's lemma ($J$ nilpotent: $Q' = \mathrm{im}(\alpha) + J(\mathrm{im}(\alpha) + J Q') = \dots = \mathrm{im}(\alpha) + J^r Q' = \mathrm{im}(\alpha)$) implies $\alpha$ is surjective. By projectivity of $Q'$, $\alpha$ splits, so $Q \cong Q' \oplus \ker(\alpha)$; likewise $\beta$ is surjective and splits, giving $\dim_k Q = \dim_k Q'$, hence $\alpha$ is an isomorphism \cite[Section~17]{AF92}. Decomposing $A = \bigoplus_{\alpha = 1}^r F_\alpha$ into indecomposable projectives, for every $i \in \mathrm{Fin}(t)$ there is a nonzero surjection $A \to S_i$, so its restriction to some $F_\alpha$ is nonzero; since every map to a simple module vanishes on $J F_\alpha$ (as $J S_i = 0$), this induces a nonzero map $F_\alpha / J F_\alpha \to S_i$, forcing $F_\alpha / J F_\alpha \cong S_i$ and providing the representative $P_i = F_\alpha$. If $J P_i = 0$ then $S_i \cong P_i$ is projective; conversely, if $S_i$ is projective, then $S_i / J S_i \cong S_i \cong P_i / J P_i$, so uniqueness of projective covers gives $P_i \cong S_i$ and $J P_i = 0$.
+
+(2) Since $P_i$ is projective, $\mathrm{Hom}_A(P_i, -)$ is exact on short exact sequences of finite-dimensional left $A$-modules, so $h_i(M) = h_i(K) + h_i(Q)$ by rank--nullity. Every $f : P_i \to S_j$ vanishes on $J P_i$ and therefore factors uniquely through $P_i / J P_i \cong S_i$, giving $\mathrm{Hom}_A(P_i, S_j) \cong \mathrm{Hom}_A(S_i, S_j)$. By Schur's lemma, $h_i(S_j) = 0$ for $i \ne j$, while $d_i = h_i(S_i) = \dim_k \mathrm{End}_A(S_i) \ge 1$ (since $\mathrm{id}_{S_i} \ne 0$). Induction on the composition length of $M$ shows that $d_i \mid h_i(M)$ and $\nu_i(M) = h_i(M) / d_i$ equals the number of composition factors of $M$ isomorphic to $S_i$, is additive on short exact sequences, and satisfies $\nu_i(P_j) = \nu_i(P_j / J P_j) + \nu_i(J P_j) = \delta_{i, j} + \nu_i(J P_j)$.
+
+(3) We induct on $m$. If $m = 0$, $M$ is finite-dimensional projective, so by (1) $M \cong \bigoplus_{\alpha = 1}^r P_{\tau(\alpha)}$, giving $\nu_i(M) = \sum_{j \in \mathrm{Fin}(t)} c_j \nu_i(P_j)$ with $c_j = |\{\alpha : \tau(\alpha) = j\}| \in \mathbb{N}$. If $m = m' + 1$, choose a finite $k$-spanning set $x_1, \dots, x_s$ of $M$ to form a surjection $\pi : A^s \to M$ with finite-dimensional kernel $K = \ker(\pi)$ satisfying $\mathrm{pd}_A(K) \le m'$; by induction $\nu_i(A^s) = \sum_j a_j \nu_i(P_j)$ and $\nu_i(K) = \sum_j b_j \nu_i(P_j)$ with $a_j, b_j \in \mathbb{Z}$, and additivity along $0 \to K \to A^s \to M \to 0$ gives $\nu_i(M) = \sum_j (a_j - b_j) \nu_i(P_j)$.
+
+(4) Induction on the composition length of a finite-dimensional module $N$ using extension closure shows that if $p(j) \le d$ for every $j$ with $\nu_j(N) > 0$, then $\mathrm{pd}_A(N) < d + 1$. Applying this to $N = J P_i$ and using syzygy dimension shifting on $0 \to J P_i \to P_i \to S_i \to 0$ gives $\mathrm{pd}_A(S_i) < d + 2$, that is, $p(i) \le d + 1$.
+\end{proof}
+
+\begin{lemma}[Injective simples never lie in projective radicals]
+Retain the setup of Lemmas 7.1 and 7.2. If $w \in \mathrm{Fin}(t)$ satisfies $p'(\sigma(w)) = 0$, then $\nu_w(J P_j) = 0$ for every $j \in \mathrm{Fin}(t)$, and consequently $\nu_w(P_j) = \delta_{w, j}$.
+
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that $\nu_w(J P_j) > 0$ for some $j$. Then $S_w$ occurs as a composition factor of $J P_j$: there exist submodules $K \subsetneq N \subseteq J P_j$ with an isomorphism $\theta : N / K \overset{\sim}{\to} S_w$. Consider the nonzero surjective $A$-linear map $g = \theta \circ q_K : N \to S_w$. Since $p'(\sigma(w)) = 0$, the dual $D(S_w) \cong S'_{\sigma(w)}$ is a projective left $A^{\mathrm{op}}$-module, so Lemma 7.1(2) extends $g$ to an $A$-linear map $\widetilde{g} : P_j \to S_w$ with $\widetilde{g}|_N = g$. Because $S_w$ is simple, $J S_w = 0$, so $\widetilde{g}(J P_j) = J \widetilde{g}(P_j) \subseteq J S_w = 0$. Since $N \subseteq J P_j$, this forces $g = \widetilde{g}|_N = 0$, contradicting surjectivity of $g$ onto $S_w \ne 0$. Hence $\nu_w(J P_j) = 0$, and $\nu_w(P_j) = \delta_{w, j} + \nu_w(J P_j) = \delta_{w, j}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~D(1)]
+By Lemma 7.1(1), $t = t'$ and there is a bijection $\sigma : \mathrm{Fin}(t) \overset{\sim}{\to} \mathrm{Fin}(t')$ with $D(S_i) \cong S'_{\sigma(i)}$. By Theorem~A(1) applied to both $A$ and $A^{\mathrm{op}}$ (both left Artinian since finite-dimensional over $k$), we have $t \ge 2$, and both $p$ and $p'$ are $n$-admissible. Define the left and right projective-simple index sets in $\mathrm{Fin}(t)$:
+
+\begin{equation}\label{eq:31}
+Z_L = \{i \in \mathrm{Fin}(t) : p(i) = 0\}, \qquad Z_R = \{i \in \mathrm{Fin}(t) : p'(\sigma(i)) = 0\}.
+\end{equation}
+
+Because $\sigma$ is a bijection, $|Z_R| = |\{j \in \mathrm{Fin}(t') : p'(j) = 0\}|$. We establish the three sharp regime bounds on $|Z_L| + |Z_R|$.
+
+\emph{Claim 1 ($n \ge 1$): $Z_L \cap Z_R = \emptyset$, and hence $|Z_L| + |Z_R| \le t$.} Suppose for contradiction that $v \in Z_L \cap Z_R$. For every $j \ne v$, Lemma 7.3 (using $v \in Z_R$) gives $\nu_v(P_j) = 0$, hence $\mathrm{Hom}_A(P_v, P_j) = 0$; and for every $i \ne v$, Lemma 7.2(1) (using $v \in Z_L$) gives $J P_v = 0$, so $\nu_i(P_v) = \delta_{i, v} = 0$, hence $\mathrm{Hom}_A(P_i, P_v) = 0$. Write $A = \bigoplus_{\alpha = 1}^r F_\alpha$ as a direct sum of internal left ideals $F_\alpha \cong P_{\tau(\alpha)}$ via Lemma 7.2(1), and set
+
+\[
+B_1 = \bigoplus_{\tau(\alpha) = v} F_\alpha, \qquad B_2 = \bigoplus_{\tau(\alpha) \ne v} F_\alpha,
+\]
+
+so $A = B_1 \oplus B_2$ as left ideals ($B_1 \cap B_2 = 0$). For every $b \in A$, right multiplication $R_b : x \mapsto x b$ is a left $A$-module endomorphism of $A$; by vanishing of $\mathrm{Hom}_A(P_v, P_j)$ and $\mathrm{Hom}_A(P_j, P_v)$ for all $j \ne v$, $R_b(B_1) \subseteq B_1$ and $R_b(B_2) \subseteq B_2$, so $B_1$ and $B_2$ are two-sided ideals of $A$. Decompose $1_A = e_1 + e_2$ with $e_1 \in B_1$ and $e_2 \in B_2$. Then $e_1 e_2 \in B_1 \cap B_2 = 0$, so $e_1^2 = e_1(e_1 + e_2) = e_1$ is idempotent, and for every $b \in A$,
+
+\[
+e_1 b - b e_1 = (b - e_2 b) - (b - b e_2) = b e_2 - e_2 b \in B_1 \cap B_2 = 0,
+\]
+
+so $e_1$ is a central idempotent of $A$. By connectedness of $A$, either $e_1 = 0$ or $e_1 = 1_A$. If $e_1 = 0$, then for every $x \in B_1$ we have $x = x \cdot 1_A = x e_2 \in B_1 \cap B_2 = 0$, contradicting $B_1 \ne 0$ (as $v$ occurs in the image of $\tau$). If $e_1 = 1_A$, then $e_2 = 0$ and $B_2 = B_2 e_1 \subseteq B_1 \cap B_2 = 0$, contradicting $B_2 \ne 0$ (since $t \ge 2$, choose any $w \ne v$; then $w$ occurs in the image of $\tau$). Thus $Z_L \cap Z_R = \emptyset$ and $|Z_L| + |Z_R| = |Z_L \cup Z_R| \le t$.
+
+\emph{Claim 2 ($n \ge 2$): $|Z_L| + |Z_R| \le t - 1$.} Suppose $n \ge 2$ and $|Z_L| + |Z_R| \ge t$. By Claim 1, $\mathrm{Fin}(t) = Z_L \sqcup Z_R$. Take any $v \in \mathrm{Fin}(t)$: if $v \in Z_L$, then $p(v) = 0 \le 1$; if $v \in Z_R$, then for every $i \in \mathrm{Fin}(t)$ with $\nu_i(J P_v) > 0$, Lemma 7.3 gives $i \notin Z_R$, hence $i \in Z_L$ and $p(i) = 0$, so Lemma 7.2(4) (with $d = 0$) gives $p(v) \le 1$. Thus $p(v) \le 1$ for every $v \in \mathrm{Fin}(t)$, contradicting $\max_v p(v) = n \ge 2$.
+
+\emph{Claim 3 ($n \ge 3$): $|Z_L| + |Z_R| \le t - 2$.} Suppose $n \ge 3$ and $|Z_L| + |Z_R| \ge t - 1$. By Claims 1 and 2, $|Z_L \cup Z_R| = t - 1$, so $\mathrm{Fin}(t) \setminus (Z_L \cup Z_R) = \{u\}$ for a unique index $u \in \mathrm{Fin}(t)$, yielding a partition $\mathrm{Fin}(t) = Z_L \sqcup Z_R \sqcup \{u\}$. Since $\mathrm{pd}_A(S_u) = p(u) \le n < \infty$, Lemma 7.2(3) supplies integers $c_0, \dots, c_{t - 1} \in \mathbb{Z}$ satisfying \eqref{eq:30} for $M = S_u$.
+
+First, for every $w \in Z_R$, we have $w \ne u$, so evaluating \eqref{eq:30} at $i = w$ and applying Lemma 7.3 ($\nu_w(P_j) = \delta_{w, j}$) gives
+
+\[
+0 = \nu_w(S_u) = \sum_{j \in \mathrm{Fin}(t)} c_j \, \delta_{w, j} = c_w.
+\]
+
+Second, evaluate \eqref{eq:30} at $i = u$. For every $j \ne u$: if $j \in Z_R$, then $c_j = 0$; if $j \in Z_L$, then $J P_j = 0$ by Lemma 7.2(1), so $\nu_u(P_j) = \delta_{u, j} = 0$. Therefore all terms $j \ne u$ vanish and \eqref{eq:30} collapses to
+
+\begin{equation}\label{eq:32}
+1 = \nu_u(S_u) = c_u \, \nu_u(P_u) \quad \text{in } \mathbb{Z}.
+\end{equation}
+
+Since $\nu_u(P_u) = 1 + \nu_u(J P_u)$ is a nonnegative integer dividing $1$ in $\mathbb{Z}$, we obtain $\nu_u(P_u) = 1$ and hence $\nu_u(J P_u) = 0$.
+
+Third, every $i \in \mathrm{Fin}(t)$ with $\nu_i(J P_u) > 0$ satisfies $i \notin Z_R$ (Lemma 7.3) and $i \ne u$ (since $\nu_u(J P_u) = 0$), hence $i \in Z_L$ and $p(i) = 0$. Lemma 7.2(4) with $d = 0$ therefore yields $p(u) \le 1$.
+
+Fourth, for every $v \in Z_R$, every $i \in \mathrm{Fin}(t)$ with $\nu_i(J P_v) > 0$ satisfies $i \notin Z_R$ (Lemma 7.3), hence $i \in Z_L \cup \{u\}$, so $p(i) \le 1$. Lemma 7.2(4) with $d = 1$ therefore yields $p(v) \le 2$. Combining all three parts of $\mathrm{Fin}(t) = Z_L \sqcup Z_R \sqcup \{u\}$, we have $p(v) \le 2$ for every $v \in \mathrm{Fin}(t)$, contradicting $\max_v p(v) = n \ge 3$. This proves Claim 3.
+
+\emph{Deduction of \eqref{eq:11}.} For any $n$-admissible tuple $q : \mathrm{Fin}(t) \to \mathbb{N}$ with zero count $z = |\{i \in \mathrm{Fin}(t) : q(i) = 0\}|$:
+
+\begin{itemize}[leftmargin=1.8em]
+\item when $n \ge 1$, every $i$ with $q(i) \ne 0$ has $q(i) \ge 1$, so $\sum_i q(i) \ge t - z$, and also $\sum_i q(i) \ge 2 n - 1$ by Theorem~A(2);
+\item when $n \ge 2$, the distinct witnesses $q(i_1) = n \ge 2$ and $q(i_0) = n - 1 \ge 1$ are both nonzero, and the remaining $t - 2 - z$ nonzero entries are each $\ge 1$, so
+\begin{equation}\label{eq:33}
+\sum_{i \in \mathrm{Fin}(t)} q(i) \ge n + (n - 1) + (t - 2 - z) = 2 n + t - 3 - z.
+\end{equation}
+
+\end{itemize}
+
+Applying these estimates to $p$ (with $z = |Z_L|$) and $p'$ (with $z = |Z_R|$):
+
+\begin{itemize}[leftmargin=1.8em]
+\item If $n = 1$: $\phi(A) + \phi(A^{\mathrm{op}}) \ge (t - |Z_L|) + (t - |Z_R|) = 2 t - (|Z_L| + |Z_R|) \ge t = \mu(1, t)$ by Claim 1.
+\item If $n = 2$: $\phi(A) + \phi(A^{\mathrm{op}}) \ge 3 + 3 = 6$, and by \eqref{eq:33} and Claim 2, $\phi(A) + \phi(A^{\mathrm{op}}) \ge 2(t + 1) - (|Z_L| + |Z_R|) \ge 2 t + 2 - (t - 1) = t + 3$, giving $\phi(A) + \phi(A^{\mathrm{op}}) \ge \max(6, t + 3) = \mu(2, t)$.
+\item If $n \ge 3$: by \eqref{eq:33} and Claim 3, $\phi(A) + \phi(A^{\mathrm{op}}) \ge 2(2 n + t - 3) - (|Z_L| + |Z_R|) \ge (4 n + 2 t - 6) - (t - 2) = 4 n + t - 4 = \mu(n, t)$.
+\end{itemize}
+
+\end{proof}
+
+\subsection{Complete boundary realization, two-sided extrema, and connectedness dichotomy}
+
+\begin{proof}[Proof of Theorem~D(2)]
+Fix a field $k$, $n \ge 1$, $t \ge 2$, and $(s_L, s_R) \in [2 n - 1, n t - 1]^2$ with $s_L + s_R = \mu(n, t)$. We construct a connected split-basic quadratic-monomial $k$-algebra $A = kQ/I$ on $\mathrm{Fin}(t)$ with $\det(C_Q) = 1$, $\mathrm{gldim}(A) = \mathrm{gldim}(A^{\mathrm{op}}) = n$, $\phi(A) = s_L$, and $\phi(A^{\mathrm{op}}) = s_R$ in each of the three regimes.
+
+\emph{Regime 1 ($n = 1$).} Here $1 \le s_L \le t - 1$, $1 \le s_R \le t - 1$, and $s_L + s_R = t$. Define $Q$ on $\mathrm{Fin}(t)$ with arrow set $\mathrm{Fin}(t - 1)$, $R = \emptyset$, and for $e \in \mathrm{Fin}(t - 1)$:
+
+\[
+s(e) = \begin{cases} e, & \text{if } e < s_L, \\ 0, & \text{if } e \ge s_L, \end{cases} \qquad t(e) = \begin{cases} s_L, & \text{if } e < s_L, \\ e + 1, & \text{if } e \ge s_L. \end{cases}
+\]
+
+Thus $Q$ is a bipartite orientation of a tree with $s_L$ source vertices $\{0, 1, \dots, s_L - 1\}$ and $t - s_L = s_R$ sink vertices $\{s_L, s_L + 1, \dots, t - 1\}$: arrows $0, \dots, s_L - 1$ go $e \to s_L$, while arrows $s_L, \dots, t - 2$ go $0 \to e + 1$. Because every arrow goes from $\{0, \dots, s_L - 1\}$ into $\{s_L, \dots, t - 1\}$, no two arrows are composable, so $Q$ has path bound $1$ (and exact dimension $t + (t - 1) = 2 t - 1$). Every vertex connects to $0$ (directly if $v > s_L$, via $s_L$ if $v \le s_L$), so $Q$ is weakly connected. Since $s(e) < t(e)$ for every arrow $e$, $C_Q$ is unit lower triangular with $\det(C_Q) = 1$. Since $R = \emptyset$, Theorem 3.3(4) gives $p_L(v) = 1$ for $v < s_L$ and $0$ for $v \ge s_L$ (sum $s_L$, $\mathrm{gldim}(A) = 1$), and $p_R(v) = 0$ for $v < s_L$ and $1$ for $v \ge s_L$ (sum $t - s_L = s_R$, $\mathrm{gldim}(A^{\mathrm{op}}) = 1$).
+
+\emph{Regime 2 ($n = 2$ and $t \ge 3$).} Here $\mu(2, t) = t + 3$, $s_L \ge 3$, $s_R \ge 3$, and $s_L + s_R = t + 3$, so $3 \le s_L \le t$. Put $b = s_L - 2$, so $1 \le b \le t - 2$ and $b + 1 \le t - 1$. Define $Q$ on $\mathrm{Fin}(t)$ with arrow set $\mathrm{Fin}(t)$ (having $t$ arrows) by:
+
+\begin{itemize}[leftmargin=1.8em]
+\item arrow $0 : 1 \to 0$;
+\item arrow $1 : 0 \to b + 1$;
+\item for each $2 \le e \le b$ ($b - 1$ arrows), arrow $e : e \to b + 1$;
+\item for each $b + 1 \le e \le t - 1$ ($t - 1 - b$ arrows), arrow $e : 1 \to e$ (in particular, arrow $b + 1$ goes $1 \to b + 1$ in parallel with the two-step path $1 \xrightarrow{0} 0 \xrightarrow{1} b + 1$, bringing the total arrow count to $1 + 1 + (b - 1) + (t - 1 - b) = t$);
+\item the single forbidden length-two relation $(1, 0) \in R$ (killing the composition $1 \xrightarrow{0} 0 \xrightarrow{1} b + 1$, while $1 \xrightarrow{b + 1} b + 1$ stays admissible).
+\end{itemize}
+
+Let us check every composable pair $(e_1, e_2)$: we have $t(e_2) \in \{0\} \cup \{b + 1, \dots, t - 1\}$ and $s(e_1) \in \{0, 1, \dots, b\}$, whose intersection is $\{0\}$; the unique arrow ending at $0$ is $e_2 = 0$, and the unique arrow starting at $0$ is $e_1 = 1$, which satisfies $(1, 0) \in R$. Therefore $Q$ has \emph{no} admissible paths of length $\ge 2$ (path bound $1$), so $\dim_k(kQ/I) = t + t = 2 t$. Every vertex connects to $1$ ($0$ via arrow $0$; $b + 1, \dots, t - 1$ via arrows $e \ge b + 1$; $2, \dots, b$ via $e \to b + 1 \leftarrow 1$), so $Q$ is weakly connected. Ordering vertices linearly by $\rho(1) = 0$, $\rho(0) = 1$, $\rho(v) = v$ for $v \ge 2$, every arrow satisfies $\rho(s(e)) < \rho(t(e))$, so $C_Q$ is permutation-similar to a unit lower-triangular matrix and $\det(C_Q) = 1$.
+
+For left projective dimensions, Theorem 3.3(4) with $d_E(0) = 1$ and $d_E(e) = 0$ for $e \ge 1$ yields
+
+\[
+p_L(1) = 2, \quad p_L(0) = 1, \quad p_L(v) = 1 \ (2 \le v \le b), \quad p_L(v) = 0 \ (b + 1 \le v \le t - 1),
+\]
+
+so $\mathrm{gldim}(A) = 2$ and $\phi(A) = 2 + 1 + (b - 1) = b + 2 = s_L$. For right projective dimensions over $Q^{\mathrm{op}}$, Theorem 3.3(4) with $d_E^{\mathrm{op}}(1) = 1$ and $d_E^{\mathrm{op}}(e) = 0$ for $e \ne 1$ yields
+
+\[
+\begin{aligned}
+p_R(b + 1) &= 2, & p_R(0) &= 1, & p_R(1) &= 0, \\
+p_R(v) &= 0 \ (2 \le v \le b), & p_R(v) &= 1 \ (b + 2 \le v \le t - 1),
+\end{aligned}
+\]
+
+so $\mathrm{gldim}(A^{\mathrm{op}}) = 2$ and $\phi(A^{\mathrm{op}}) = 2 + 1 + (t - 2 - b) = t + 1 - b = t + 3 - s_L = s_R$. (Note that at $t = 3$ and $(s_L, s_R) = (3, 3)$, we have $b = 1$, dimension $6$, three arrows $1 \xrightarrow{0} 0 \xrightarrow{1} 2$ and $1 \xrightarrow{2} 2$ with $(1, 0) \in R$, and $p_L = (1, 2, 0)$, $p_R = (1, 0, 2)$.)
+
+\emph{Regime 3 ($n \ge 3$, together with $(n, t) = (2, 2)$).} When $t = 2$ and $n \ge 2$, $\mu(n, 2) = 4 n - 2$ forces $s_L = s_R = 2 n - 1$, which is covered uniformly by setting $a = s_R - (2 n - 1)$ and $b = s_L - (2 n - 1)$. Indeed, both for $(n, t) = (2, 2)$ (where $\mu(2, 2) = 6 = 4 \cdot 2 + 2 - 4$) and for all $n \ge 3$, $t \ge 2$ (where $\mu(n, t) = 4 n + t - 4$), the assumptions $s_L \ge 2 n - 1$, $s_R \ge 2 n - 1$, and $s_L + s_R = 4 n + t - 4$ give $a, b \ge 0$ and $2 + a + b = t$. Define $Q$ on $\mathrm{Fin}(t)$ with arrow set $E = \mathrm{Fin}(n) \sqcup \mathrm{Fin}(a) \sqcup \mathrm{Fin}(b)$:
+
+\begin{itemize}[leftmargin=1.8em]
+\item for each $m \in \mathrm{Fin}(n)$, a Fibonacci core arrow $\mathrm{core}(m) : ((m + 1) \bmod 2) \to ((m + 2) \bmod 2)$;
+\item for each $u \in \mathrm{Fin}(a)$, an unkilled sink arrow $\mathrm{snk}(u) : 1 \to (2 + u)$;
+\item for each $w \in \mathrm{Fin}(b)$, an unkilled source arrow $\mathrm{src}(w) : (2 + a + w) \to 0$;
+\item forbidden relations strictly inside the core: $(\mathrm{core}(m_1), \mathrm{core}(m_2)) \in R \iff m_2 < m_1 \text{ and } m_1 \not\equiv m_2 \pmod{2}$, and no other relations.
+\end{itemize}
+
+Assign ranks $\mathrm{rk}(\mathrm{snk}(u)) = 0$, $\mathrm{rk}(\mathrm{core}(m)) = m + 1$, and $\mathrm{rk}(\mathrm{src}(w)) = n + 1$. Along any admissible path $[x_1, \dots, x_\ell]$, $\mathrm{rk}(x_r) < \mathrm{rk}(x_{r + 1})$ strictly increases (since no arrow leaves $2 + u$, no arrow enters $2 + a + w$, and core arrows satisfy $m_1 < m_2$), so every admissible path has length at most $n + 2$ and $\mathrm{Adm}(Q)$ is finite. Every vertex connects to $\{0, 1\}$, so $Q$ is weakly connected. By the same block lower-triangular argument as Step 3 of Proposition 5.2 (sinks $\{2, \dots, 2 + a - 1\}$ have unit columns, sources $\{2 + a, \dots, t - 1\}$ have unit rows, and the $\{0, 1\}$-block is $C_{\mathcal{F}_n}$), we obtain $\det(C_Q) = \det(C_{\mathcal{F}_n}) = 1$.
+
+For left projective dimensions, $d_E(\mathrm{core}(m)) = n - 1 - m$ and $d_E(\mathrm{snk}(u)) = d_E(\mathrm{src}(w)) = 0$ give
+
+\[
+\begin{aligned}
+p_L(0) &= n - 1, & p_L(1) &= n, \\
+p_L(2 + u) &= 0 \ (u \in \mathrm{Fin}(a)), & p_L(2 + a + w) &= 1 \ (w \in \mathrm{Fin}(b))
+\end{aligned}
+\]
+
+(since $\mathrm{src}(w)$ carries no zero relations at all), so $\mathrm{gldim}(A) = n$ and $\phi(A) = (2 n - 1) + b = s_L$. For right projective dimensions over $Q^{\mathrm{op}}$, $d_E^{\mathrm{op}}(\mathrm{core}(m)) = m$ and $d_E^{\mathrm{op}}(\mathrm{snk}(u)) = d_E^{\mathrm{op}}(\mathrm{src}(w)) = 0$ give
+
+\[
+p_R((n - 1) \bmod 2) = n, \ \ p_R(n \bmod 2) = n - 1, \ \ p_R(2 + u) = 1, \ \ p_R(2 + a + w) = 0
+\]
+
+(noting for $\mathrm{src}(w)$ that $t(\mathrm{src}(w)) = 0$ contributes $d_E^{\mathrm{op}} + 1 = 1 \le n - 1 \le p_R(0)$ because $n \ge 2$), so $\mathrm{gldim}(A^{\mathrm{op}}) = n$ and $\phi(A^{\mathrm{op}}) = (2 n - 1) + a = s_R$. Proposition 3.2 yields connectedness and split-basicness in all three regimes.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~D(3)]
+Fix $n \ge 1$ and $t \ge 2$. Every $s \in \mathcal{S}_k^{(2)}(n, t)$ satisfies $s \ge \mu(n, t)$ by Theorem~D(1) and $s \le (n t - 1) + (n t - 1) = 2(n t - 1)$ by Theorem~A(2) applied to $A$ and $A^{\mathrm{op}}$. For attainment of $2(n t - 1)$, Theorem~C(2) gives $2(n t - 1) \in \mathcal{S}_k^{(2)}(n, t)$. For attainment of $\mu(n, t)$, set $s_L = 2 n - 1$ and $s_R = \mu(n, t) - (2 n - 1)$:
+
+\begin{itemize}[leftmargin=1.8em]
+\item if $n = 1$, $(s_L, s_R) = (1, t - 1) \in [1, t - 1]^2$;
+\item if $n = 2$ and $t = 2$, $(s_L, s_R) = (3, 3) \in [3, 3]^2$; if $n = 2$ and $t \ge 3$, $(s_L, s_R) = (3, t) \in [3, 2 t - 1]^2$;
+\item if $n \ge 3$, $(s_L, s_R) = (2 n - 1, 2 n + t - 3) \in [2 n - 1, n t - 1]^2$ since $2 n + t - 3 \le 2 n + n(t - 2) - 1 = n t - 1$ (as $(n - 1)(t - 2) \ge 0$ and $2 \ge 1$).
+\end{itemize}
+
+In every case Theorem~D(2) provides a connected finite-dimensional $k$-algebra attaining $s_L + s_R = \mu(n, t)$, so $\mu(n, t) \in \mathcal{S}_k^{(2)}(n, t)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~D(4)]
+Fix $n \ge 1$ and $t \ge 2$. If a connected finite-dimensional $k$-algebra $A$ realizes $(\phi(A), \phi(A^{\mathrm{op}})) = (2 n - 1, 2 n - 1)$ with $t$ simples and $\mathrm{gldim}(A) = \mathrm{gldim}(A^{\mathrm{op}}) = n$, then Theorem~D(1) yields $4 n - 2 \ge \mu(n, t)$: for $n = 1$ this reads $2 \ge t$, forcing $t = 2$; for $n = 2$ this reads $6 \ge \max(6, t + 3)$, forcing $t \le 3$, so $t = 2$ or $(n, t) = (2, 3)$; for $n \ge 3$ this reads $4 n - 2 \ge 4 n + t - 4$, forcing $t = 2$. Conversely, if $t = 2$ or $(n, t) = (2, 3)$, then $(2 n - 1) + (2 n - 1) = \mu(n, t)$ and $2 n - 1 \in [2 n - 1, n t - 1]$, so Theorem~D(2) supplies a connected algebra realizing $(2 n - 1, 2 n - 1)$.
+
+For the disconnected counterpart (algebraically isomorphic to $\Phi_{k, n} \times k^{t - 2}$), define the quadratic-monomial quiver $Q$ on $\mathrm{Fin}(t)$ with arrow set $\mathrm{Fin}(n)$ by placing $\mathcal{F}_n$ on $\{0, 1\} \subseteq \mathrm{Fin}(t)$ and leaving the $t - 2$ vertices $\{2, \dots, t - 1\}$ completely isolated (zero incident arrows). Then $\mathrm{Adm}(Q) \cong \mathrm{Adm}(\mathcal{F}_n) \sqcup \{e_2, \dots, e_{t - 1}\}$, so $\mathrm{Adm}(Q)$ is finite and $\dim_k(kQ/I) = F_{n + 3} + (t - 2)$; $kQ/I$ is split-basic with $t$ simple modules by Proposition 3.2(3); $C_Q = \mathrm{diag}(C_{\mathcal{F}_n}, I_{t - 2})$ has $\det(C_Q) = \det(C_{\mathcal{F}_n}) = 1$; when $t \ge 3$, $[e_2]$ is a central idempotent of $kQ/I$ distinct from $0$ and $1$ (since no admissible path of length $\ge 1$ starts or ends at $2$, so $[e_2][q] = [q][e_2]$ for all $q \in \mathrm{Adm}(Q)$), showing $kQ/I$ is not connected; and Theorem 3.3(4) gives left simple projective dimensions $(n - 1, n, 0, \dots, 0)$ and right simple projective dimensions realizing $\{n, n - 1\}$ on $\{0, 1\}$ and $0$ on $\{2, \dots, t - 1\}$, so $\mathrm{gldim}(kQ/I) = \mathrm{gldim}((kQ/I)^{\mathrm{op}}) = n$ and $\phi(kQ/I) = \phi((kQ/I)^{\mathrm{op}}) = 2 n - 1$.
+\end{proof}
+
+\section{Explicit Low-Complexity Invariants and Worked Bound-Quiver Examples}
+
+Table~\ref{tab:invariants} records, for small pairs $(n, t)$ with $1 \le n \le 4$ and $2 \le t \le 5$, the exact one-sided sum interval $[s_{n, t}, r_{n, t}] = [2 n - 1, n t - 1]$, the number $|\mathcal{A}_{n, t}| = (n + 1)^t - 2 n^t + (n - 1)^t$ of realized ordered tuples, the number $|\mathcal{M}_{n, t}| = \binom{n + t - 2}{t - 2}$ of realized multisets, the extremal dimension $d_{\mathrm{ext}}(n, t) = F_{n + 3} + 2(t - 2)$ from Theorem~C(1), the bi-maximal dimension $b(n, t)$ from Theorem~C(2), and the connected two-sided extrema $[\mu(n, t), 2 r_{n, t}]$ from Theorem~D(3).
+
+\begin{table}[htbp]
+\centering
+\caption{Exact low-complexity invariants for $1 \le n \le 4$ and $2 \le t \le 5$.}
+\label{tab:invariants}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$(n, t)$ & $[s_{n, t}, r_{n, t}]$ & $|\mathcal{A}_{n, t}|$ & $|\mathcal{M}_{n, t}|$ & $d_{\mathrm{ext}}$ & $b(n, t)$ & $[\mu(n, t), 2 r_{n, t}]$ \\
+\midrule
+$(1, 2)$ & $[1, 1]$ & $2$ & $1$ & $3$ & $3$ & $[2, 2]$ \\
+$(1, 3)$ & $[1, 2]$ & $6$ & $2$ & $5$ & $6$ & $[3, 4]$ \\
+$(1, 4)$ & $[1, 3]$ & $14$ & $3$ & $7$ & $10$ & $[4, 6]$ \\
+$(1, 5)$ & $[1, 4]$ & $30$ & $4$ & $9$ & $15$ & $[5, 8]$ \\
+$(2, 2)$ & $[3, 3]$ & $2$ & $1$ & $5$ & $5$ & $[6, 6]$ \\
+$(2, 3)$ & $[3, 5]$ & $12$ & $3$ & $7$ & $9$ & $[6, 10]$ \\
+$(2, 4)$ & $[3, 7]$ & $50$ & $6$ & $9$ & $13$ & $[7, 14]$ \\
+$(2, 5)$ & $[3, 9]$ & $180$ & $10$ & $11$ & $17$ & $[8, 18]$ \\
+$(3, 2)$ & $[5, 5]$ & $2$ & $1$ & $8$ & $8$ & $[10, 10]$ \\
+$(3, 3)$ & $[5, 8]$ & $18$ & $4$ & $10$ & $12$ & $[11, 16]$ \\
+$(3, 4)$ & $[5, 11]$ & $110$ & $10$ & $12$ & $16$ & $[12, 22]$ \\
+$(3, 5)$ & $[5, 14]$ & $570$ & $20$ & $14$ & $20$ & $[13, 28]$ \\
+$(4, 2)$ & $[7, 7]$ & $2$ & $1$ & $13$ & $13$ & $[14, 14]$ \\
+$(4, 3)$ & $[7, 11]$ & $24$ & $5$ & $15$ & $17$ & $[15, 22]$ \\
+$(4, 4)$ & $[7, 15]$ & $194$ & $15$ & $17$ & $21$ & $[16, 30]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We illustrate the main constructions concretely at $t = 3$ (Table~\ref{tab:examples} summarizes the homological data; all algebras shown are connected split-basic quadratic-monomial $k$-algebras with $\det(C_Q) = 1$ and $\mathrm{gldim}(A) = \mathrm{gldim}(A^{\mathrm{op}}) = n$).
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item \emph{First previously open maximum $(n, t) = (3, 3)$, $r_{3, 3} = 8$ (dimension $10$).} On vertices $\{0, 1, 2\}$, take core arrows $\alpha_0 : 1 \to 0$, $\alpha_1 : 0 \to 1$, $\alpha_2 : 1 \to 0$ and one source arrow $\beta : 2 \to 0$, modulo the three quadratic relations $\alpha_1 \alpha_0 = 0$, $\alpha_2 \alpha_1 = 0$, and $\alpha_1 \beta = 0$. The $10 = F_6 + 2$ admissible paths are $e_0, e_1, e_2$, $\alpha_0, \alpha_1, \alpha_2, \beta$, $\alpha_0 \alpha_1$, $\alpha_1 \alpha_2$, and $\alpha_0 \alpha_1 \alpha_2$. The left projective dimensions are $(p(0), p(1), p(2)) = (2, 3, 3)$ with $\phi(A) = 8 = 3 \cdot 3 - 1$, while the right projective dimensions are $(p^{\mathrm{op}}(0), p^{\mathrm{op}}(1), p^{\mathrm{op}}(2)) = (3, 2, 0)$ with $\phi(A^{\mathrm{op}}) = 5 = 2 \cdot 3 - 1$. At $(n, t) = (2, 3)$, dropping $\alpha_2$ leaves the $7$-dimensional algebra with $\alpha_0 : 1 \to 0$, $\alpha_1 : 0 \to 1$, $\beta : 2 \to 0$ modulo $\alpha_1 \alpha_0 = \alpha_1 \beta = 0$, achieving $p = (1, 2, 2)$ ($\phi = 5$) and $p^{\mathrm{op}} = (1, 2, 0)$ ($\phi^{\mathrm{op}} = 3$).
+\item \emph{Simultaneous bi-maximal bridge algebra at $(n, t) = (3, 3)$, $(\phi, \phi^{\mathrm{op}}) = (8, 8)$ (dimension $12$).} Adjoin to $\mathcal{F}_3$ the arrows $\beta : 2 \to 0$ and $\gamma : 1 \to 2$ with relations $\alpha_1 \alpha_0 = \alpha_2 \alpha_1 = 0$, $\alpha_1 \beta = 0$, and $\gamma \alpha_1 = 0$ (keeping the bridge path $\beta \gamma : 1 \to 2 \to 0$ nonzero). Then $\dim_k(B) = 8 + 4 = 12$, $\det(C_B) = 1$, $p = (2, 3, 3)$, and $p^{\mathrm{op}} = (3, 2, 3)$, so $\phi(B) = \phi(B^{\mathrm{op}}) = 8$. At $(n, t) = (2, 3)$, adjoining $\beta : 2 \to 0$ and $\gamma : 0 \to 2$ to $\mathcal{F}_2$ with $\alpha_1 \alpha_0 = \alpha_1 \beta = \gamma \beta = \gamma \alpha_0 = 0$ (and $\beta \gamma \ne 0$) yields a $9$-dimensional algebra with $p = p^{\mathrm{op}} = (1, 2, 2)$ and $\phi = \phi^{\mathrm{op}} = 5$.
+\item \emph{Unique exceptional $t \ge 3$ connected double minimum $(n, t) = (2, 3)$, $(\phi, \phi^{\mathrm{op}}) = (3, 3)$ (dimension $6$).} On $\{0, 1, 2\}$, take three arrows $a_0 : 1 \to 0$, $a_1 : 0 \to 2$, $a_2 : 1 \to 2$ modulo $a_1 a_0 = 0$. The $6$ admissible paths are $e_0, e_1, e_2, a_0, a_1, a_2$; vertex $1$ is a pure source ($p^{\mathrm{op}}(1) = 0$, $p(1) = 2$), vertex $2$ is a pure sink ($p(2) = 0$, $p^{\mathrm{op}}(2) = 2$), and the unique middle vertex $0$ belongs to neither $Z_L = \{2\}$ nor $Z_R = \{1\}$ and carries $p(0) = p^{\mathrm{op}}(0) = 1$, saturating Claim 2 ($|Z_L| + |Z_R| = 2 = t - 1$) and giving $\phi(A) = \phi(A^{\mathrm{op}}) = 3$ with $\phi(A) + \phi(A^{\mathrm{op}}) = 6 = \mu(2, 3)$. For $(n, t) = (3, 3)$, Theorem D forces $\phi(A) + \phi(A^{\mathrm{op}}) \ge \mu(3, 3) = 11 > 10$, eliminating $(5, 5)$ and leaving the boundary pairs $(5, 6)$ and $(6, 5)$, each attained in dimension $12$ by adjoining an unkilled sink arrow $1 \to 2$ (or source arrow $2 \to 0$) to $\mathcal{F}_3$.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Worked connected split-basic examples ($\det(C_Q) = 1$, $\mathrm{gldim}(A) = \mathrm{gldim}(A^{\mathrm{op}}) = n$).}
+\label{tab:examples}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Family & $(n, t)$ & $\dim_k$ & $p$ & $p^{\mathrm{op}}$ & $(\phi, \phi^{\mathrm{op}})$ \\
+\midrule
+Extremal (Thm.~C(1)) & $(2, 3)$ & $7$ & $(1, 2, 2)$ & $(1, 2, 0)$ & $(5, 3)$ \\
+Bi-maximal (Thm.~C(2)) & $(2, 3)$ & $9$ & $(1, 2, 2)$ & $(1, 2, 2)$ & $(5, 5)$ \\
+Double min. (Thm.~D(2)) & $(2, 3)$ & $6$ & $(1, 2, 0)$ & $(1, 0, 2)$ & $(3, 3)$ \\
+Extremal (Thm.~C(1)) & $(3, 3)$ & $10$ & $(2, 3, 3)$ & $(3, 2, 0)$ & $(8, 5)$ \\
+Bi-maximal (Thm.~C(2)) & $(3, 3)$ & $12$ & $(2, 3, 3)$ & $(3, 2, 3)$ & $(8, 8)$ \\
+Boundary (Thm.~D(2)) & $(3, 3)$ & $12$ & $(2, 3, 0)$ & $(3, 2, 1)$ & $(5, 6)$ \\
+Boundary (Thm.~D(2)) & $(3, 4)$ & $17$ & $(2, 3, 0, 1)$ & $(3, 2, 1, 0)$ & $(6, 6)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{AF92}
+F.~W. Anderson and K.~R. Fuller, \emph{Rings and Categories of Modules}, 2nd ed., Graduate Texts in Mathematics, vol.~13, Springer-Verlag, New York, 1992, \url{https://doi.org/10.1007/978-1-4612-4418-9}
+
+\bibitem{ASS06}
+I.~Assem, D.~Simson, and A.~Skowronski, \emph{Elements of the Representation Theory of Associative Algebras, Vol.~1: Techniques of Representation Theory}, London Mathematical Society Student Texts, vol.~65, Cambridge University Press, Cambridge, 2006, \url{https://doi.org/10.1017/CBO9780511614309}
+
+\bibitem{Aus55}
+M.~Auslander, \emph{On the dimension of modules and algebras (III): Global dimension}, Nagoya Math. J. \textbf{9} (1955), 67--77, \url{https://doi.org/10.1017/S0027763000023291}
+
+\bibitem{Eil56}
+S.~Eilenberg, \emph{Homological dimension and syzygies}, Ann. of Math. (2) \textbf{64} (1956), no.~2, 328--336, \url{https://doi.org/10.2307/1969977}
+
+\bibitem{Ful92}
+K.~R. Fuller, \emph{The Cartan determinant and global dimension of Artinian rings}, in \emph{Azumaya Algebras, Actions, and Modules} (Bloomington, IN, 1990), Contemp. Math., vol.~124, Amer. Math. Soc., Providence, RI, 1992, pp.~51--72, \url{https://doi.org/10.1090/conm/124/1144028}
+
+\bibitem{GHZ85}
+E.~L. Green, D.~Happel, and D.~Zacharia, \emph{Projective resolutions over Artin algebras with zero relations}, Illinois J. Math. \textbf{29} (1985), no.~1, 180--190, \url{https://doi.org/10.1215/ijm/1256045849}
+
+\bibitem{Hap91}
+D.~Happel, \emph{A family of algebras with two simple modules and Fibonacci numbers}, Arch. Math. (Basel) \textbf{57} (1991), no.~2, 133--139, \url{https://doi.org/10.1007/BF01189999}
+
+\bibitem{KK90}
+E.~Kirkman and J.~Kuzmanovich, \emph{Algebras with large homological dimensions}, Proc. Amer. Math. Soc. \textbf{109} (1990), no.~4, 903--906, \url{https://doi.org/10.2307/2048116}
+
+\bibitem{Lam01}
+T.~Y. Lam, \emph{A First Course in Noncommutative Rings}, 2nd ed., Graduate Texts in Mathematics, vol.~131, Springer-Verlag, New York, 2001, \url{https://doi.org/10.1007/978-1-4419-8616-0}
+
+\bibitem{Mar18}
+Mare, \emph{Sum of all projective dimensions of simple modules}, MathOverflow question 312427, October 9, 2018, \url{https://mathoverflow.net/questions/312427}
+
+\bibitem{Mar25}
+Mare, \emph{Bounding the sum of the projective dimensions of simple modules for finite dimensional algebras} (with an answer by Jeremy Rickard, November 16, 2025), MathOverflow question 503895, November 15, 2025, \url{https://mathoverflow.net/questions/503895}
+
+\bibitem{Wei94}
+C.~A. Weibel, \emph{An Introduction to Homological Algebra}, Cambridge Studies in Advanced Mathematics, vol.~38, Cambridge University Press, Cambridge, 1994, \url{https://doi.org/10.1017/CBO9781139644136}
+
+\end{thebibliography}
+
+\end{document}

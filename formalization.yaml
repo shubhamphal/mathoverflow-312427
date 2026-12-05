@@ -1,0 +1,280 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Sum and Spectrum of Projective Dimensions of Simple Modules (MathOverflow 312427)"
+  description: >-
+    Self-contained Lean 4 solution over every field k and in every universe u
+    of MathOverflow question 312427 (Sum of all projective dimensions of simple
+    modules, posed by Mare on October 9, 2018), accompanied by
+    paper/mathoverflow_312427.tex. Proves the left-Artinian No-Top-Gap theorem
+    and sharp two-sided inequality 2 * n - 1 <= phi(A) <= n * t - 1 with
+    equality rigidity and tuple/multiset counts, classifies the exact simple
+    projective-dimension tuple and sum spectra over every field k (establishing
+    r_{n, t} = n * t - 1 and s_{n, t} = 2 * n - 1 via connected split-basic
+    quadratic-monomial bound-quiver algebras of two-sided global dimension n
+    and unit Cartan determinant), constructs (Nat.fib (n + 3) + 2 * (t - 2))-
+    dimensional opposite-extremal witnesses and simultaneous bi-maximal
+    (n * t - 1, n * t - 1) bridge algebras, establishes the sharp three-regime
+    connected lower bound on phi(A) + phi(A^op) without basicness or splitness
+    together with the connected-versus-disconnected double-minimum dichotomy,
+    and proves the Fibonacci minimum dimension Nat.fib (n + 3) and quiver
+    isomorphism rigidity for two-vertex quadratic-monomial algebras.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.RT", "math.RA"]
+  msc2020: ["16E10", "16G20", "16P20", "18G20"]
+
+sources:
+  - title: "Sum and Spectrum of Projective Dimensions of Simple Modules"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_312427.tex"
+    relationship: "other"
+    note: "Original affirmative resolution of r_{n, t} = n * t - 1 and determination of s_{n, t} = 2 * n - 1 for MathOverflow question 312427 over every field k, together with the left-Artinian No-Top-Gap theorem, full simple projective-dimension tuple and sum spectrum classification, opposite-extremal and simultaneous bi-maximal quadratic-monomial constructions, sharp three-regime connected lower bound on phi(A) + phi(A^op), and two-vertex Fibonacci minimum-dimension rigidity; formalized in Mathoverflow312427.lean with exposition in paper/mathoverflow_312427.{tex,pdf}."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Sum of all projective dimensions of simple modules"
+    authors:
+      - "Mare"
+    type: "forum-post"
+    location: "https://mathoverflow.net/questions/312427"
+    relationship: "background"
+    note: "Source MathOverflow question 312427 (asked October 9, 2018), asking for the maximum r_{n, t} and minimum s_{n, t} of the sum phi(A) of projective dimensions of all simple modules over finite-dimensional algebras A of global dimension n >= 1 with t >= 2 simple modules, and in particular whether r_{n, t} = n * t - 1 holds in general."
+    author_endorsement: "not-contacted"
+  - title: "Bounding the sum of the projective dimensions of simple modules for finite dimensional algebras"
+    authors:
+      - "Mare"
+    type: "forum-post"
+    location: "https://mathoverflow.net/questions/503895"
+    relationship: "background"
+    note: "Related MathOverflow question 503895 (asked November 15, 2025, with an answer by Jeremy Rickard on November 16, 2025 proving the strict upper bound phi(A) < n * t via a simple submodule of an indecomposable projective module)."
+    author_endorsement: "not-contacted"
+  - title: "A family of algebras with two simple modules and Fibonacci numbers"
+    authors:
+      - "Dieter Happel"
+    type: "paper"
+    location: "https://doi.org/10.1007/BF01189999"
+    relationship: "background"
+    note: "Arch. Math. (Basel) 57 (1991), no. 2, 133-139; analyzes the two-vertex quadratic-monomial Fibonacci algebras (communicated by E. L. Green) of global dimension n and dimension F_{n + 3} that form the two-vertex core extended here to t >= 2 vertices."
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete, self-contained universe-polymorphic formalization over 15 Mathlib
+    imports (6 public imports and 9 implementation imports) of all 41 public
+    definitions, structures, inductives, and instances and all 31 exported
+    theorems, proving r_{n, t} = n * t - 1, s_{n, t} = 2 * n - 1, the complete
+    one-sided simple projective-dimension tuple and sum spectrum, opposite and
+    bi-maximal extremal realisations, the sharp three-regime connected two-sided
+    law without basicness or splitness, and two-vertex Fibonacci minimum
+    dimension and quiver isomorphism rigidity over every field k.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system performing mathematical proof discovery, Lean 4 formalization, independent kernel and comparator verification, and companion AMS LaTeX paper authoring."
+      cost:
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from MathOverflow question 312427 (posed by Mare, October 9, 2018); formalized from first principles without sorry, decide tactic, native_decide, heartbeat overrides, or custom axioms, and audited independently."
+  spend_usd: "not tracked"
+  notes: "Human author directed problem selection, prior-art verification, and submission review; Gemini agents developed the proofs and Lean 4 formalization in Mathoverflow312427.lean and prepared paper/mathoverflow_312427.tex."
+
+fidelity:
+  divergences: >-
+    None. Mathoverflow312427.globalDimension is the supremum of
+    CategoryTheory.projectiveDimension over ModuleCat.{u} A, IsCompleteSimpleFamily
+    encodes a complete irredundant family of t simple left A-modules up to
+    isomorphism, IsConnectedRing encodes absence of nontrivial central
+    idempotents, and IsSplitBasicAlgebra encodes A / J(A) isomorphic as a
+    k-algebra to Fin t -> k (with Nat.fib normalized by F_0 = 0, F_1 = 1).
+    All main existence and classification theorems hold for both arbitrary
+    finite-dimensional k-algebras and connected split-basic quadratic-monomial
+    k-algebras of equal left and right global dimension n over every field k.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: >-
+    Independently verified under Lean v4.35.0-rc2 with -DwarningAsError=true
+    and the Mathlib standard linter set at default heartbeat and synthesis
+    limits, external axiom audit restricted to [propext, Classical.choice,
+    Quot.sound], leanchecker kernel replay, and lean4export plus comparator
+    checking of all 31 exported theorems between Challenge and Solution.
+
+alignment:
+  statements:
+    - source: "Section 2.1, Lemma 2.1 (Auslander global dimension identity)"
+      lean: "Mathoverflow312427.artinian_globalDimension_eq_sup"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "For every nontrivial left Artinian ring A with a complete irredundant simple family S, globalDimension A equals the supremum of projectiveDimension (S i)."
+    - source: "Section 1.3, Theorem A(1) and Section 2.1 (No-Top-Gap)"
+      lean: "Mathoverflow312427.artinian_no_top_gap"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "For every nontrivial left Artinian ring A with globalDimension A = n >= 1 and simple family S on Fin t, t >= 2 and the simple projective dimensions lie in [0, n] and attain both n and n - 1."
+    - source: "Section 1.3, Theorem A(2) and Section 2.2 (Sharp sum bounds and boundary cases)"
+      lean: "Mathoverflow312427.admissible_sum_bounds_and_cases"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "Every admissible tuple p : Fin t -> Nat satisfies 2 * n - 1 <= sum p <= n * t - 1, with rigid upper and lower equality characterizations."
+    - source: "Section 1.3, Theorem A(1)-(2)"
+      lean: "Mathoverflow312427.artinian_simple_pd_sum_bounds"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "Every nontrivial left Artinian ring of left global dimension n >= 1 with t simple left modules has finite simple projective dimensions summing to a value in [2 * n - 1, n * t - 1] with characterized equality cases."
+    - source: "Section 1.3, Theorem A(3) and Section 2.2 (Ordered admissible tuple count)"
+      lean: "Mathoverflow312427.card_admissible_ordered_tuples"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "For n >= 1, the number of ordered admissible tuples p : Fin t -> Nat is (n + 1) ^ t - 2 * n ^ t + (n - 1) ^ t."
+    - source: "Section 1.3, Theorem A(3) and Section 2.2 (Admissible multiset count)"
+      lean: "Mathoverflow312427.card_admissible_multisets"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "For n >= 1 and t >= 2, the number of admissible simple projective-dimension multisets of size t is Nat.choose (n + t - 2) (t - 2)."
+    - source: "Section 3.1 (Admissible path concatenation)"
+      lean: "Mathoverflow312427.QuadMonomialQuiver.isAdm_append"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "Concatenation closure of Q.IsAdm whenever boundary vertices match and no forbidden quadratic relation crosses the junction."
+    - source: "Section 3.1 (Finiteness of bounded admissible paths)"
+      lean: "Mathoverflow312427.QuadMonomialQuiver.finite_admPath_of_bound"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "Finiteness of Q.AdmPath for any quadratic-monomial quiver Q with finite vertex and arrow types and a uniform admissible-path length bound."
+    - source: "Section 3.1 (Path-algebra associativity)"
+      lean: "Mathoverflow312427.QuadMonomialQuiver.algMulLin_assoc"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "Associativity of the bilinear multiplication algMulLin on the quadratic-monomial bound-quiver algebra Q.Alg k."
+    - source: "Section 3.1 (Path-algebra left identity)"
+      lean: "Mathoverflow312427.QuadMonomialQuiver.algMulLin_one_left"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "Left-unit identity for algOne = sum_v e_v with respect to algMulLin on Q.Alg k."
+    - source: "Section 3.1 (Path-algebra right identity)"
+      lean: "Mathoverflow312427.QuadMonomialQuiver.algMulLin_one_right"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "Right-unit identity for algOne = sum_v e_v with respect to algMulLin on Q.Alg k."
+    - source: "Section 3.1 (Path-algebra left scalar compatibility)"
+      lean: "Mathoverflow312427.QuadMonomialQuiver.algMulLin_smul_left"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "Left k-scalar compatibility of algMulLin on Q.Alg k."
+    - source: "Section 3.1 (Algebra unit left action)"
+      lean: "Mathoverflow312427.QuadMonomialQuiver.algMul_smul_one_left"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "Compatibility of left multiplication by c . 1 with k-scalar multiplication on Q.Alg k."
+    - source: "Section 3.1 (Algebra unit right action)"
+      lean: "Mathoverflow312427.QuadMonomialQuiver.algMul_smul_one_right"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "Centrality of scalar multiples c . 1 in Q.Alg k."
+    - source: "Section 3.1, Proposition 3.2 (Path-basis dimension)"
+      lean: "Mathoverflow312427.QuadMonomialQuiver.finrank_alg"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "The k-dimension Module.finrank k (Q.Alg k) equals Nat.card Q.AdmPath."
+    - source: "Section 3.1, Proposition 3.2 (Split-basic property)"
+      lean: "Mathoverflow312427.QuadMonomialQuiver.isSplitBasicAlgebra_alg"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "For a finite quadratic-monomial quiver Q on Fin t with a path bound, Q.Alg k is a split-basic k-algebra whose Jacobson radical is the augmentation ideal."
+    - source: "Section 3.1, Proposition 3.2 (Central-idempotent connectedness)"
+      lean: "Mathoverflow312427.QuadMonomialQuiver.isConnectedRing_alg"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "For a finite weakly connected nonempty quadratic-monomial quiver Q with a path bound, Q.Alg k has only the trivial central idempotents 0 and 1."
+    - source: "Section 4.1 (Fibonacci arrow composability)"
+      lean: "Mathoverflow312427.opp_parity_composable"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "Adjacent parity congruence guaranteeing composability of forbidden length-two relations in fibonacciQuiver n."
+    - source: "Section 4.1 (Fibonacci admissible-path bound)"
+      lean: "Mathoverflow312427.fibonacciQuiver_hasPathBound"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "Every admissible path in fibonacciQuiver n has length at most n."
+    - source: "Section 4.1, Lemma 4.2 (Fibonacci Cartan determinant)"
+      lean: "Mathoverflow312427.fibonacciQuiver_cartan_det"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "The Cartan matrix of fibonacciQuiver n has determinant 1 for all n >= 0."
+    - source: "Section 1.3, Theorem E(1) and Section 4.2 (Fibonacci two-vertex core)"
+      lean: "Mathoverflow312427.fibonacciAlg_properties"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "For every field k and n >= 1, (fibonacciQuiver n).Alg k is connected and split-basic of dimension Nat.fib (n + 3) with unit Cartan determinant, left and right global dimension n, and simple projective dimensions (n - 1, n)."
+    - source: "Section 1.3, Theorem E(2) and Section 4.2 (Minimum dimension and quiver rigidity)"
+      lean: "Mathoverflow312427.fibonacci_min_finrank_and_rigidity"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "Every two-vertex quadratic-monomial algebra Q.Alg k of global dimension n >= 1 has dimension at least Nat.fib (n + 3), with equality forcing a quiver isomorphism Q.Iso (fibonacciQuiver n)."
+    - source: "Section 5.1, Proposition 5.2 (Explicit tuple realisation)"
+      lean: "Mathoverflow312427.spectrumAlg_realises"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "For every field k, n >= 1, and admissible p : Fin t -> Nat with p i_1 = n and p i_0 = n - 1, (spectrumQuiver n p i_1 i_0).Alg k is connected and split-basic of dimension spectrumAlgDim n p i_1 i_0, unit Cartan determinant, two-sided global dimension n, and simple pd vector p."
+    - source: "Section 1.3, Theorem B(1) and Section 5.2 (Tuple spectrum classification)"
+      lean: "Mathoverflow312427.simple_pd_tuple_spectrum_iff"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "Three-way equivalence over every field k between realization of p : Fin t -> Nat by a connected split-basic quadratic-monomial k-algebra of two-sided global dimension n with unit Cartan determinant, by an arbitrary finite-dimensional k-algebra of global dimension n, and IsAdmissiblePDTuple n p."
+    - source: "Section 1.3, Theorem B(2)-(3) and Section 5.2 (Full sum interval, r_{n,t}, and s_{n,t})"
+      lean: "Mathoverflow312427.realized_pd_sums_interval_and_extrema"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "For every field k, n >= 1, and t >= 2, both realizedPDSums k n t and realizedConnectedBasicPDSums k n t equal the full integer interval Set.Icc (2 * n - 1) (n * t - 1), yielding r_{n,t} = n * t - 1 and s_{n,t} = 2 * n - 1."
+    - source: "Section 1.3, Theorem C(1) and Section 6.1 (Opposite extremal duality)"
+      lean: "Mathoverflow312427.extremal_opposite_duality"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "For every field k, n >= 1, and t >= 2, constructs a connected split-basic quadratic-monomial k-algebra of dimension Nat.fib (n + 3) + 2 * (t - 2), unit Cartan determinant, two-sided global dimension n, left simple pd sum n * t - 1, and right simple pd sum 2 * n - 1."
+    - source: "Section 1.3, Theorem C(2) and Section 6.2 (Simultaneous bi-maximal bridge algebra)"
+      lean: "Mathoverflow312427.simultaneous_bimaximal_realisation"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "For every field k, n >= 1, and t >= 2, constructs a connected split-basic quadratic-monomial k-algebra of dimension t * (t + 1) / 2 (n = 1) or Nat.fib (n + 3) + 4 * (t - 2) (n >= 2), unit Cartan determinant, two-sided global dimension n, and simple pd sum n * t - 1 on both A and A^op."
+    - source: "Section 1.3, Theorem D(1) and Section 7.1 (Universal connected two-sided lower bound)"
+      lean: "Mathoverflow312427.connected_two_sided_sum_ge"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "For every connected finite-dimensional k-algebra A (without assuming basicness or splitness) of two-sided global dimension n >= 1 with t >= 2 left simples, t = t' and phi(A) + phi(A^op) >= connectedTwoSidedMin n t."
+    - source: "Section 1.3, Theorem D(2) and Section 7.2 (Sharp boundary realisation)"
+      lean: "Mathoverflow312427.connected_two_sided_boundary_realisation"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "Every pair (s_L, s_R) in [2 * n - 1, n * t - 1]^2 with s_L + s_R = connectedTwoSidedMin n t is realized over every field k by a connected split-basic quadratic-monomial k-algebra of two-sided global dimension n and unit Cartan determinant."
+    - source: "Section 1.3, Theorem D(3) and Section 7.2 (Two-sided sum extrema)"
+      lean: "Mathoverflow312427.connected_two_sided_sum_extrema"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "For every field k, n >= 1, and t >= 2, connectedTwoSidedPDSums k n t achieves exact minimum connectedTwoSidedMin n t and exact maximum 2 * (n * t - 1)."
+    - source: "Section 1.3, Theorem D(4) and Section 7.2 (Connected vs disconnected double minimum)"
+      lean: "Mathoverflow312427.connected_double_minimum_iff_and_disconnected"
+      module: "Mathoverflow312427"
+      status: "proved"
+      note: "A connected finite-dimensional k-algebra of two-sided global dimension n >= 1 with t >= 2 simples satisfies phi(A) = phi(A^op) = 2 * n - 1 iff t = 2 or (n = 2 and t = 3), whereas a disconnected split-basic algebra of dimension Nat.fib (n + 3) + (t - 2) achieves (2 * n - 1, 2 * n - 1) for all n >= 1 and t >= 2."

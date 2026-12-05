@@ -1,0 +1,43 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow312427.artinian_globalDimension_eq_sup",
+    "Mathoverflow312427.artinian_no_top_gap",
+    "Mathoverflow312427.admissible_sum_bounds_and_cases",
+    "Mathoverflow312427.artinian_simple_pd_sum_bounds",
+    "Mathoverflow312427.card_admissible_ordered_tuples",
+    "Mathoverflow312427.card_admissible_multisets",
+    "Mathoverflow312427.QuadMonomialQuiver.isAdm_append",
+    "Mathoverflow312427.QuadMonomialQuiver.finite_admPath_of_bound",
+    "Mathoverflow312427.QuadMonomialQuiver.algMulLin_assoc",
+    "Mathoverflow312427.QuadMonomialQuiver.algMulLin_one_left",
+    "Mathoverflow312427.QuadMonomialQuiver.algMulLin_one_right",
+    "Mathoverflow312427.QuadMonomialQuiver.algMulLin_smul_left",
+    "Mathoverflow312427.QuadMonomialQuiver.algMul_smul_one_left",
+    "Mathoverflow312427.QuadMonomialQuiver.algMul_smul_one_right",
+    "Mathoverflow312427.QuadMonomialQuiver.finrank_alg",
+    "Mathoverflow312427.QuadMonomialQuiver.isSplitBasicAlgebra_alg",
+    "Mathoverflow312427.QuadMonomialQuiver.isConnectedRing_alg",
+    "Mathoverflow312427.opp_parity_composable",
+    "Mathoverflow312427.fibonacciQuiver_hasPathBound",
+    "Mathoverflow312427.fibonacciQuiver_cartan_det",
+    "Mathoverflow312427.fibonacciAlg_properties",
+    "Mathoverflow312427.fibonacci_min_finrank_and_rigidity",
+    "Mathoverflow312427.spectrumAlg_realises",
+    "Mathoverflow312427.simple_pd_tuple_spectrum_iff",
+    "Mathoverflow312427.realized_pd_sums_interval_and_extrema",
+    "Mathoverflow312427.extremal_opposite_duality",
+    "Mathoverflow312427.simultaneous_bimaximal_realisation",
+    "Mathoverflow312427.connected_two_sided_sum_ge",
+    "Mathoverflow312427.connected_two_sided_boundary_realisation",
+    "Mathoverflow312427.connected_two_sided_sum_extrema",
+    "Mathoverflow312427.connected_double_minimum_iff_and_disconnected"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
